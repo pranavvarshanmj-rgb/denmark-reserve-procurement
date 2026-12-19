@@ -1,4 +1,6 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+time_series_60min_singleindex*.csv filter=lfs diff=lfs merge=lfs -text
+*.zip filter=lfs diff=lfs merge=lfs -text
 /Denmark_Electricity_Reserve_Research_Data/01_Raw_Data/time_series_60min_singleindex.csv filter=lfs diff=lfs merge=lfs -text
 /Denmark_Electricity_Reserve_Research_Data/05_Results/06_Robustness_and_Data_Quality/Research_Part_06_Raw_Source_Archive.zip filter=lfs diff=lfs merge=lfs -text
