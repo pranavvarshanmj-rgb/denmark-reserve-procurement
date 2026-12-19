@@ -1,0 +1,133 @@
+\subsection{RQ1. The upper tail of aggregate demand errors}
+In 2019 both zones exceeded their respective annual 95th percentiles in 71 hours. Under random matching within the year, the product of the two empirical exceedance rates implies about 22 such hours. The corresponding observed counts in 2015--2018 were 44, 51, 51 and 55. Each year therefore exhibits more joint exceedances than the unconditional matching benchmark. The thresholds vary by year, so the counts describe coincidence within each annual distribution. They do not establish a time trend in the absolute magnitude of shortages.
+
+The matched training experiment gives a direct measure of the contribution of pairing to the distribution of $S$. Since each regional record is unchanged, the mean of the sum is identical across methods by construction. Its variance changes through the covariance term. The upper quantiles need not change in proportion to the standard deviation. Table~\ref{tails} reports the distribution before any limit on interregional exchange is applied.
+
+\tabstart{Aggregate forecast errors under matched regional margins}{tails}
+\begin{adjustbox}{max width=\columnwidth}\begin{tabular}{llrrrrr}
+\toprule
+Training &Pairing& Pearson $r$ & SD & P95 & P99 & P99.9\\\midrule
+Full &Joint &.139&71.37&73.38&124.66&332.64\\
+&Unrestricted &.000&67.19&66.06&114.89&315.77\\
+&Calendar &.021&67.85&66.81&115.13&317.08\\\midrule
+Screened &Joint &.236&52.81&73.08&123.08&261.54\\
+&Unrestricted &.001&47.54&65.79&112.84&234.17\\
+&Calendar &.041&48.49&66.51&113.31&236.69\\\bottomrule
+\end{tabular}\end{adjustbox}
+\tabend{Pearson correlation is between the regional series. Standard deviations and percentiles refer to their sum in MW. Permutation rows average within-replication statistics over 100 rearrangements. Source: author's calculations.}
+
+At the 99th percentile, the full-sample joint error exceeds the unrestricted mean by 9.78 MW. After screening the difference is 10.24 MW. The change at the 99.9th percentile is more sensitive. The joint percentile falls by about 71 MW when the 28 flagged training hours are removed, yet its distance above the unrestricted mean increases from 16.87 to 27.37 MW. The level of the quantile and the contribution of historical pairing thus move in opposite directions.
+
+The separate 500-permutation diagnostic helps assess how much weight to place on the farthest tail. With full training, the central 95\% of the permuted 99th percentiles spans 112.49--116.75 MW, well below 124.66 MW. At the 99.9th percentile the corresponding range is 295.17--335.12 MW and includes the joint value of 332.64 MW. After screening, the latter range is 221.23--245.43 MW, below the joint value of 261.54 MW. These are empirical ranges across rearrangements of the training record. They should not be interpreted as sampling intervals for a future year.
+
+A comparison with the Gaussian model clarifies why the shape of the distribution matters. Its simulated correlation of 0.139 and aggregate standard deviation of 71.36 MW closely match the training moments. Its aggregate 95th percentile is 115.58 MW, considerably higher than the historical 73.38 MW, while its 99.9th percentile is only 218.75 MW. A judgement that this model is conservative at the first threshold would be reversed at the second. RQ2 concerns which of these differences survive the exchange constraint.
+
+\subsection{RQ2. Transmission capacity and reserve location}
+Table~\ref{network} uses simulated joint pairs to vary the amount of exchange available to the operator. At zero transfer capacity, DK2 must meet its own positive errors. The model buys 73.71 MW there despite the higher capacity charge. Allowing 25 MW of transfer reduces that purchase by 24.74 MW. The same increment also permits more direct offsetting of simultaneous errors with opposite signs. Both procurement and dispatch contribute to the fall in expected cost.
+
+\tabstart{Joint empirical simulation under alternative exchange limits}{network}
+\begin{adjustbox}{max width=\columnwidth}\begin{tabular}{rrrrrr}
+\toprule
+$F$ & DK1 & DK2 & Total & Emergency & Expected cost\\
+MW & MW & MW & MW & MWh/h & DKK/h\\\midrule
+0&229.92&73.71&303.63&1.197&14,108.34\\
+25&216.37&48.97&265.34&1.193&11,735.28\\
+50&233.19&24.80&257.99&1.170&10,418.25\\
+100&264.44&0&264.44&0.861&8,404.77\\
+150&273.70&0&273.70&0.668&7,911.41\\
+300&299.87&0&299.87&0.578&7,748.44\\
+450&301.69&0&301.69&0.575&7,745.91\\
+600&301.69&0&301.69&0.575&7,745.91\\\bottomrule
+\end{tabular}\end{adjustbox}
+\tabend{Author's calculations, model C. Each row re-optimises on 100,000 simulated pairs at baseline prices. Expectations use the training simulation.}
+
+Between 50 and 100 MW the total purchase rises by 6.45 MW while expected cost falls by 2,013.48 DKK/h. The direction of this change follows from the difference in zonal prices. Access to less expensive DK1 capacity can justify covering more of a DK2 shortfall with contracted energy. Once all purchases take place in DK1, increases in $F$ also increase the range of errors for which those reserves are useful. The model can therefore buy more capacity as the transmission constraint is relaxed.
+
+The economic return to further relaxation diminishes sharply. Raising $F$ from 300 to 450 MW lowers the expected hourly objective by about 2.52 DKK. The next 150 MW produce no discernible improvement at the displayed precision. This plateau is conditional on the simulated observations and prices. It does not imply that the remaining capacity is redundant for energy trading, contingencies or other balancing services.
+
+The simulation also illustrates the importance of distinguishing numerical accuracy from statistical precision. In five joint resampling runs of 10,000 scenarios each, optimal capacity ranges from 197.46 to 307.15 MW. At the benchmark critical probability, only about eleven draws out of ten thousand occupy the tail above the selected quantile. Solving each problem to a tight numerical tolerance cannot eliminate variation in those draws. The following comparison therefore returns to the observed empirical margins.
+
+\pic{15}{.98}{Reserve changes relative to the exact joint policy at 100 MW of exchange. Each dot represents one of 100 rearrangements. Horizontal bars show means. The two panels use different joint benchmarks.}{resfig}
+
+With the full training record, the joint solution is 264.90 MW. The unrestricted mean is 240.83 MW and the calendar mean is 245.09 MW. Conditioning restores 4.26 MW of the 24.07 MW unrestricted difference. The corresponding quantities after screening are 212.41, 188.21 and 191.91 MW. Conditioning restores 3.70 MW in this case. The mean absolute gaps are similar between training samples even though the joint purchase falls by almost one fifth.
+
+Across the four groups in Figure~\ref{resfig}, all 400 rearrangements result in lower reserve purchases. The smallest reduction is 0.28 MW, in the screened calendar group. The largest is 52.66 MW, in the unrestricted full group. The spread shows that a particular rearrangement can be unrepresentative, even where the sign is stable. The experiment identifies a pattern in these historical samples. It establishes no general inequality for all distributions with fixed margins.
+
+\subsection{RQ3. The cost of acting on the estimated distribution}
+The three simulation policies provide a first comparison on the complete evaluation year. The Gaussian policy purchases the least reserve and has the lowest historical expenditure of the three. It also requires the most emergency energy (Table~\ref{sim}). This result illustrates why an evaluation based solely on historical mean expenditure would favour a model that misses an important feature of the observed upper tail.
+
+\tabstart{Performance of the simulated policies on the same 8,760 hours in 2019}{sim}
+\begin{adjustbox}{max width=\columnwidth}\begin{tabular}{lrrrr}
+\toprule
+Scenario model & Reserve & Cost & Emergency & Hours with\\
+ & MW & DKK/h & MWh & emergency\\\midrule
+A. Independent empirical &244.04&7,663.80&3,393.15&41\\
+B. Correlated Gaussian &216.06&7,626.58&3,544.70&44\\
+C. Joint empirical resample &264.44&7,706.64&3,333.58&39\\\bottomrule
+\end{tabular}\end{adjustbox}
+\tabend{Author's calculations. Simulation C assigns random multiplicities to the training pairs. Its purchase differs by 0.46 MW from the exact joint benchmark of 264.90 MW used below.}
+
+The matched comparison removes the difference in marginal sampling weights. Table~\ref{main} gives all eight contrasts. Each row compares a mean across fitted alternatives with its own joint reference. A negative cost entry favours the alternative. A positive emergency entry means the alternative draws more energy from the expensive residual source.
+
+\tabstart{Matched policy differences at the benchmark transfer limit}{main}
+\begin{adjustbox}{max width=\columnwidth}\begin{tabular}{llrrrrr}
+\toprule
+Sample & Rule & $\Delta q$ & $\Delta C$ & $\Delta U$ & $\Delta U$ & Cheaper\\
+& & MW & DKK/h & MWh/1,000 h & \% & \%\\\midrule
+R01 & Unrestricted &$-24.07$&$-48.88$&8.64&2.27&100\\
+& Calendar &$-19.81$&$-41.53$&6.63&1.74&100\\
+R02 & Unrestricted &$-24.07$&$-56.28$&5.90&3.08&100\\
+& Calendar &$-19.81$&$-47.62$&4.37&2.29&100\\
+R03 & Unrestricted &$-24.20$&11.01&30.96&7.60&4\\
+& Calendar &$-20.50$&6.72&25.26&6.20&10\\
+R04 & Unrestricted &$-24.20$&3.65&28.24&13.30&40\\
+& Calendar &$-20.50$&0.48&22.95&10.81&62\\\bottomrule
+\end{tabular}\end{adjustbox}
+\tabend{Author's calculations. R01 retains all hours, R02 screens evaluation, R03 screens training and R04 screens both. Cheaper denotes the percentage of the 100 replications with lower mean cost than the joint benchmark. Changes in quantities are alternative minus joint.}
+
+On the complete record the unrestricted policy saves 72.20 DKK/h in reserve purchases. Its additional emergency cost is 25.91 DKK/h, partly offset by a decline of 2.59 DKK/h in contracted activation. The net saving of 48.88 DKK/h is equivalent to 428,226 DKK across the 8,760 hours of the evaluation year, or 0.63\% of benchmark cost. This is an arithmetic conversion of the historical difference under fixed prices. It is not a projection of annual savings in other years.
+
+After training exclusions the procurement saving increases slightly to 72.59 DKK/h. Additional emergency expenditure rises to 92.89 DKK/h and avoided activation expenditure to 9.29 DKK/h. The net result is an increase of 11.01 DKK/h. The change in the ranking therefore arises almost entirely from the cost of covering the extra shortfall. Capacity reductions of similar size have different consequences because they occur at different points on the distribution of requirements.
+
+\subsection{Why the starting quantity matters}
+The decomposition can be made exact for any two DK1 quantities $q_L<q_H$ at the same transfer limit. Write $\widehat P_T$ for the empirical frequency over evaluation hours. Integrating the slope of the positive-part function yields
+\begin{equation}
+ \overline C_T(q_L)-\overline C_T(q_H)=
+ \int_{q_L}^{q_H}\left[(b-a)\widehat P_T(w>z)-c_1\right]\,dz .
+ \label{integral}
+\end{equation}
+Each megawatt withdrawn saves $c_1$ per hour. Its expected replacement cost depends on the proportion of hours in which that particular megawatt would have been dispatched. A single historical shortfall of exceptional size contributes at most one count to the frequency at any given threshold.
+
+At 264.90 MW only two evaluation hours have $w$ above the contracted quantity. At 240.83 MW there are four. At 212.41 MW there are seven, rising to fifteen at 188.21 MW. The benchmark cost ratio implies a break-even count of $8,760/900=9.73$ hours. Reducing capacity through the first interval therefore saves money throughout that interval. The second interval crosses the point where the additional expected balancing cost of removing another megawatt exceeds the saving on capacity.
+
+\picw{curve}{.9}{Historical cost above the minimum with DK2 capacity fixed at zero. Teal denotes full training and orange screened training. J is the joint quantity, U and C the unrestricted and calendar mean quantities. Black markers use evaluation data in hindsight. The curves evaluate quantities individually, whereas Table~\ref{main} averages policy costs.}{curve}
+
+Figure~\ref{curve} evaluates this argument directly. Holding DK2 purchases at zero, the least-cost quantity selected with knowledge of all 2019 outcomes is 205.54 MW. Excluding flagged evaluation observations changes that quantity to 205.51 MW. The corresponding minima differ substantially in level, at 7,620.55 and 7,032.67 DKK/h. This calculation uses information unavailable when fitting the policies. Its purpose is to explain the geometry of the historical comparison. Neither minimum enters the choice of training distribution.
+
+A further implication follows by holding all fitted decisions fixed and varying only the price at which the evaluation accounts are settled. For a mean reserve difference $\Delta q<0$ and an emergency increase $\Delta U>0$ in MWh per hour, the break-even emergency price is
+\begin{equation}
+ b^{*}=a-\frac{c_1\Delta q}{\Delta U}. \label{price}
+\end{equation}
+For unrestricted matching on the full evaluation year this price falls from 8,660 DKK/MWh with full training to 2,644 DKK/MWh with screened training. For calendar matching the corresponding figures are 9,265 and 2,734 DKK/MWh. In R04 the calendar value is 2,979 DKK/MWh, only 21 DKK below the assumed emergency price. The near tie in that comparison is consequently sensitive even to small changes in the accounting price. Re-optimising at another price changes the policies themselves, an issue taken up in Section~\ref{econ}.
+
+\subsection{Sampling uncertainty in historical performance}
+The weekly bootstrap intervals in Table~\ref{boot} exclude zero for the cost reductions under full training. For screened training the intervals include both savings and cost increases. There is stronger evidence of a change in the cost gap across training specifications than of a positive gap after screening. This distinction follows from the paired design. A severe evaluation hour can move both estimates together and have comparatively little effect on their difference.
+
+\tabstart{Paired weekly block intervals for unrestricted permutation}{boot}
+\begin{adjustbox}{max width=\columnwidth}\begin{tabular}{lrrrr}
+\toprule
+&\multicolumn{2}{c}{Cost, DKK/h}&\multicolumn{2}{c}{Emergency, MWh/1,000 h}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Sample&Estimate&95\% interval&Estimate&95\% interval\\\midrule
+R01&$-48.88$&$[-69.78,-22.18]$&8.64&$[0.90,18.53]$\\
+R02&$-56.28$&$[-72.17,-33.27]$&5.90&$[0.01,13.72]$\\
+R03&11.01&$[-35.23,67.21]$&30.96&$[13.84,51.78]$\\
+R04&3.65&$[-41.68,60.22]$&28.24&$[11.45,49.19]$\\\bottomrule
+\end{tabular}\end{adjustbox}
+\tabend{Author's calculations. Percentile intervals from 10,000 paired circular block draws of length 168 hours, conditional on fitted policies. No calendar-conditioned interval is inferred from these draws.}
+
+On the complete evaluation sample the change from R01 to R03 is 59.90 DKK/h, with a paired 95\% interval of 25.31 to 100.16. On screened evaluation it is 59.93 DKK/h, with an interval of 25.25 to 100.20. By comparison, changing the evaluation sample alone under full training moves the gap by $-7.40$ DKK/h, with an interval of $-22.25$ to 0.04. The estimated difference between the two training contrasts is just 0.036 DKK/h. Its interval spans $-0.067$ to 0.175. These estimates indicate how little the relative influence of the training screen changes across the two evaluation samples.
+
+\picw{14}{.97}{Sensitivity of unrestricted policy comparisons to block length. The displayed ranges quantify variation in evaluation outcomes conditional on the original reserve choices. Source: author's calculations.}{blocks}
+
+The 24- and 336-hour specifications preserve the same qualitative pattern for the cost intervals (Figure~\ref{blocks}). For example, the upper limit for R01 moves from $-22.17$ DKK/h with daily blocks to $-18.87$ with fortnightly blocks. The lower limit for the R02 emergency increment under weekly blocks is close to zero. Inferences about small operational differences should therefore respect the precision available from one year of data.

@@ -1,0 +1,3 @@
+Test,Capacity (MW),DK1 reserve (MW),DK2 reserve (MW),Expected cost (DKK),Calculated cost (DKK),Balance residual,Validation
+1% deficit probability,0,0.0,-0.0,3000,3000.0,0.0,PASS
+5% deficit probability,0,0.0,100.0,6600,6600.0,0.0,PASS

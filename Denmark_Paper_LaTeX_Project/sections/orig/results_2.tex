@@ -1,0 +1,31 @@
+\subsection{RQ2. Transmission capacity and reserve location}\label{rq2}
+Table~\ref{network} uses simulated joint pairs to vary the amount of exchange available to the operator. At zero transfer capacity, DK2 must meet its own positive errors. The model buys 73.71 MW there despite the higher capacity charge. Allowing 25 MW of transfer reduces that purchase by 24.74 MW. The same increment also permits more direct offsetting of simultaneous errors with opposite signs. Both procurement and dispatch contribute to the fall in expected cost.
+
+\tabstart{Joint empirical simulation under alternative exchange limits}{network}
+\begin{adjustbox}{max width=\columnwidth}\begin{tabular}{rrrrrr}
+\toprule
+$F$ & DK1 & DK2 & Total & Emergency & Expected cost\\
+MW & MW & MW & MW & MWh/h & DKK/h\\\midrule
+0&229.92&73.71&303.63&1.197&14,108.34\\
+25&216.37&48.97&265.34&1.193&11,735.28\\
+50&233.19&24.80&257.99&1.170&10,418.25\\
+100&264.44&0&264.44&0.861&8,404.77\\
+150&273.70&0&273.70&0.668&7,911.41\\
+300&299.87&0&299.87&0.578&7,748.44\\
+450&301.69&0&301.69&0.575&7,745.91\\
+600&301.69&0&301.69&0.575&7,745.91\\\bottomrule
+\end{tabular}\end{adjustbox}
+\tabend{Author's calculations, model C. Each row re-optimises on 100,000 simulated pairs at baseline prices. Expectations use the training simulation.}
+
+Between 50 and 100 MW the total purchase rises by 6.45 MW while expected cost falls by 2,013.48 DKK/h. The direction of this change follows from the difference in zonal prices. Access to less expensive DK1 capacity can justify covering more of a DK2 shortfall with contracted energy. Once all purchases take place in DK1, increases in $F$ also increase the range of errors for which those reserves are useful. The model can therefore buy more capacity as the transmission constraint is relaxed.
+
+The economic return to further relaxation diminishes sharply. Raising $F$ from 300 to 450 MW lowers the expected hourly objective by about 2.52 DKK. The next 150 MW produce no discernible improvement at the displayed precision. This plateau is conditional on the simulated observations and prices. It does not imply that the remaining capacity is redundant for energy trading, contingencies or other balancing services.
+
+The simulation also illustrates the importance of distinguishing numerical accuracy from statistical precision. In five joint resampling runs of 10,000 scenarios each, optimal capacity ranges from 197.46 to 307.15 MW. At the benchmark critical probability, only about eleven draws out of ten thousand occupy the tail above the selected quantile. Solving each problem to a tight numerical tolerance cannot eliminate variation in those draws. The following comparison therefore returns to the observed empirical margins.
+
+\pic{15}{.98}{Reserve changes relative to the exact joint policy at 100 MW of exchange. Each dot represents one of 100 rearrangements. Horizontal bars show means. The two panels use different joint benchmarks.}{resfig}
+
+With the full training record, the joint solution is 264.90 MW. The unrestricted mean is 240.83 MW and the calendar mean is 245.09 MW. Conditioning restores 4.26 MW of the 24.07 MW unrestricted difference. The corresponding quantities after screening are 212.41, 188.21 and 191.91 MW. Conditioning restores 3.70 MW in this case. The mean absolute gaps are similar between training samples even though the joint purchase falls by almost one fifth.
+
+Across the four groups in Figure~\ref{resfig}, all 400 rearrangements result in lower reserve purchases. The smallest reduction is 0.28 MW, in the screened calendar group. The largest is 52.66 MW, in the unrestricted full group. The spread shows that a particular rearrangement can be unrepresentative, even where the sign is stable. The experiment identifies a pattern in these historical samples. It establishes no general inequality for all distributions with fixed margins.
+

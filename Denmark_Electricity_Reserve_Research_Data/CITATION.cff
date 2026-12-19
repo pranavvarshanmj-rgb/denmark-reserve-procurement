@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "If you use this dataset, please cite it as below."
+title: "Replication data and code for: Spatial dependence and the cost of electricity reserve procurement - A data-driven stochastic optimisation study of Denmark"
+type: dataset
+authors:
+  - family-names: "Mohanraj Jothimani"
+    given-names: "Pranav Varshan"
+    orcid: "https://orcid.org/0009-0009-7650-7493"
+keywords:
+  - electricity reserves
+  - stochastic optimisation
+  - Denmark
+  - spatial dependence
+  - GIS

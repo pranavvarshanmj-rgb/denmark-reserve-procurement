@@ -1,0 +1,12 @@
+\section{Dispatch equivalence and marginal pricing}
+\label{proof}
+For given capacity and flow let $D(f)=[x+f]_++[y-f]_+$ and $E(f)=[x-r_1+f]_++[y-r_2-f]_+$. Local dispatch uses contracted capacity before emergency supply. Its cost is $aD(f)+(b-a)E(f)$. Without flow limits $D$ is minimised on the closed interval with endpoints $-x$ and $y$. Likewise $E$ is minimised between $r_1-x$ and $y-r_2$. In each case the sum of the positive parts first decreases, then remains constant between the endpoints and finally increases.
+
+The two intervals intersect. When $-x\leq y$, the endpoint $r_1-x$ is at least $-x$ and the endpoint $y-r_2$ is at most $y$, ruling out disjoint intervals on either side. When $y<-x$, the second interval contains the first. Projecting a common minimiser onto $[-F,F]$ therefore minimises both functions under the exchange constraint. Evaluating the minima yields equations~\eqref{d} and~\eqref{u}. The result relies on common zonal activation and emergency prices and free disposal.
+
+For zero DK2 procurement, subtract $h$ from $d$. If $y>F$ the result is $[x+F]_+$. If $y<-F$ it is $[x-F]_+$. Otherwise it is $[x+y]_+$. These cases establish equation~\eqref{w}. At a positive optimum the one-sided derivatives give
+\[
+ \widehat P(w>q)\leq c_1/(b-a)\leq\widehat P(w\geq q).
+\]
+This condition accommodates ties and selects the lower endpoint of a flat segment when the lower empirical quantile convention is applied.
+

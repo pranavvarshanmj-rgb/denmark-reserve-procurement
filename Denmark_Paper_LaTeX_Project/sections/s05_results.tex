@@ -1,0 +1,73 @@
+\section{Results}\label{results}
+The results are organised around the three research questions of Section~\ref{intro}. Section~\ref{r0} first characterises the three simulated scenario distributions, because they are the inputs to the first-stage optimisation. RQ1 (Section~\ref{rq1}) concerns the upper tail of the aggregate forecast error, RQ2 (Section~\ref{rq2}) the effect of transmission capacity on the amount and location of contracted reserve, and RQ3 (Section~\ref{rq3}) the historical cost of acting on a distribution that has lost, or retained, the observed pairing of errors. Sections~\ref{quantcurve} and~\ref{uncert} explain why the same capacity change has different consequences in different training samples and quantify the sampling uncertainty in the historical comparison.
+
+\subsection{Calibration of the simulated scenario distributions}\label{r0}
+Table~\ref{tab:T11} validates the three scenario models against the 35,063-hour training record. By construction all three reproduce the regional means and standard deviations closely; the DK1 standard deviation is 55.88~MW in the record and 56.39, 55.91 and 52.51~MW in models A, B and C. The models differ in their dependence structure. Model A has a simulated Pearson correlation of $-0.004$ against 0.139 in the record. Model B reproduces the Pearson coefficient (0.139) but its rank correlations (Spearman 0.131 and Kendall 0.088) fall below the historical 0.258 and 0.177, because a bivariate Gaussian cannot reproduce concentrated tail dependence \citep{sklar,nels,embr}. Model C, which resamples complete pairs, comes closest on all three measures (0.151, 0.264 and 0.181).
+
+\T{11}
+
+The upper tail of the aggregate error $S=x+y$ separates the models more sharply than the central moments (Figure~\ref{fig:valid}). The Gaussian exceedance curve lies far above the historical one up to about 200~MW and falls below it beyond that point, whereas the joint empirical curve coincides with the record. The historical 99th and 99.9th percentiles are 124.66 and 332.64~MW. The independent model gives 114.90 and 316.54~MW, the Gaussian model 163.41 and 218.75~MW and the joint model 128.87 and 324.64~MW. The Gaussian model therefore over-states the 99th percentile by 31\% and under-states the 99.9th by 34\%, a sign reversal of the kind that makes a single risk measure a poor guide to model adequacy \citep{gneit,dieb}. Appendix Table~\ref{tab:T12} reports the estimation discrepancies for eighteen combinations of model and percentile.
+
+\picw{07}{.78}{Aggregate demand forecast risk under the three simulated scenario models and in the historical training record: (a) upper-tail exceedance probabilities of the aggregate error on a logarithmic scale and (b) estimates of the 95th, 99th and 99.9th percentiles.}{fig:valid}
+
+The matched permutation design isolates the dependence effect from sampling differences in the margins. Table~\ref{tab:T41} shows that, across 100 unrestricted permutations of the training record, the regional means and standard deviations are identical to the joint record (DK1 55.88~MW, DK2 37.32~MW) while the Pearson correlation falls from 0.139 to $0.000$ (permutation standard deviation 0.004). The aggregate standard deviation falls by 4.18~MW (5.9\%), the 95th, 99th and 99.9th percentiles of the aggregate error by 7.32, 9.78 and 16.87~MW (10.0\%, 7.8\% and 5.1\%), and the maximum by only 0.82~MW. Pairing therefore changes the body and the upper tail of the aggregate distribution but not its single largest value, which is dominated by one DK1 observation. Appendix Table~\ref{tab:T40} gives the full set of 20 diagnostics of the permutations, and the corresponding screened-training diagnostics are in Appendix Table~\ref{tab:T52}.
+
+\T{41}
+
+\input{sections/orig/results_1}
+
+Table~\ref{tab:T13} reports the 500-permutation diagnostic in full. With full training, the historical 95th, 99th and 99.9th percentiles exceed the permutation mean by 7.33, 10.00 and 17.71~MW (10.0\%, 8.0\% and 5.3\%). After screening the gaps are 7.34, 10.17 and 28.43~MW (10.0\%, 8.3\% and 10.9\%). The permutation standard deviation of the 99.9th percentile is 10.35~MW in the full sample and 6.32~MW after screening, which is why the position of the historical value within the permutation range differs between the two samples.
+
+\T{13}
+
+\input{sections/orig/results_2}
+
+\subsubsection*{The value of interconnection}
+Table~\ref{tab:T28} converts the simulations into an economic valuation of exchange capacity, and Figure~\ref{fig:econ} displays it. For the joint empirical model, the first 25~MW of exchange reduce the expected hourly cost by 2,373~DKK (16.8\%), a marginal value of 94.9~DKK per MW per hour. The next 25~MW are worth 52.7~DKK/MW/h, and the step from 50 to 100~MW 40.3~DKK/MW/h. At 100~MW, 40.4\% of the cost at zero exchange has been eliminated; at 150~MW the figure is 43.9\%, and by 300~MW it is 45.1\%, after which additional capacity has no value. The gain saturates at 6,362~DKK/h for model C and 6,858~DKK/h for model A. Table~\ref{tab:T29} expresses the same finding as the share of the maximum benefit captured: at 100~MW the independent model captures 90.1\% and the joint model 89.6\%, at 150~MW 97.3\% and 97.4\%, and at 300~MW both exceed 99.9\%. Only about one sixth of the nominal 600~MW Great Belt capacity is needed to secure close to 90\% of the benefit in this setting.
+
+\T{28}
+\T{29}
+
+\picw{10}{.9}{Economic value of interzonal balancing capacity for the three scenario models: (a) expected hourly system cost, (b) gross savings, (c) relative savings and (d) average incremental value per MW of exchange capacity.}{fig:econ}
+
+The reserve allocation across zones is shown in Figure~\ref{fig:alloc}. At zero exchange the joint model buys 229.9~MW in DK1 and 73.7~MW in DK2, so that DK1 holds 75.7\% of the total; the share rises to 81.5\% at 25~MW and 90.4\% at 50~MW and reaches 100\% at 100~MW. This transition is the numerical counterpart of the sufficient condition in equation~\eqref{bound}. The full table of optima for 24 combinations of model and transfer limit is Appendix Table~\ref{tab:T27}, and the experimental design of the transfer limits is Appendix Table~\ref{tab:T16}.
+
+\picw{09}{.9}{Optimal reserve procurement as a function of the available interzonal transfer capacity: (a) total contracted reserve, (b) western Denmark and (c) eastern Denmark.}{fig:alloc}
+
+\subsection{Full-scale optimisation and scenario-count convergence}\label{r3a}
+Table~\ref{tab:T26} reports the optimisation at 100~MW with 100,000 scenarios per model. The three models buy 244.04, 216.06 and 264.44~MW, all in DK1, at expected hourly costs of 8,211, 9,097 and 8,405~DKK. The emergency probabilities are 0.87\%, 0.42\% and 0.87\%, and the cutting-plane solver terminates in 13--16 iterations in under 0.3~s. The Gaussian model purchases the least reserve but has the highest expected cost, because its expected activation cost (8,284~DKK/h) is far above that of the empirical models (4,564 and 5,030~DKK/h): the Gaussian distribution places much more mass on moderate positive errors, in line with its 95th percentile of 115.6~MW against 73.4~MW in the record.
+
+\T{26}
+
+Figure~\ref{fig:conv} summarises the convergence of the optimum with the number of scenarios across five replications. The independent empirical model is the least stable: its mean total reserve is 927.5~MW at 500 scenarios because one replication produces an extreme draw, then 248.5, 283.6 and 265.6~MW at 1,000, 2,500 and 5,000, and 213.3~MW at 10,000. The joint model's mean is 309--372~MW at 500--2,500 scenarios and 267.3~MW at 10,000. Estimates for the Gaussian model are stable at 209--215~MW from 1,000 scenarios onward. A practical lesson is that empirical resampling at moderate scenario counts is dominated by Monte-Carlo noise in the extreme tail, which motivates the matched permutation design that uses the same 35,063 hours in every policy and requires no random draws of the tail.
+
+\picw{08}{.9}{Convergence of the stochastic optimisation with the number of scenarios: (a) mean total reserve, (b) reserve variability, (c) expected hourly cost and (d) cost variability across five replications.}{fig:conv}
+
+\input{sections/orig/results_3}
+
+\subsubsection*{Economic regret and the simulated policies}
+Table~\ref{tab:T36} compares the three simulated policies with the joint empirical policy on the evaluation year: the independent and Gaussian models reduce annual cost by 375,273~DKK (0.56\%) and 701,363~DKK (1.04\%) while requiring 59.6 and 211.1~MWh more emergency energy. The ranking is not robust to the economic parameters. Across the 56 evaluation configurations of Table~\ref{tab:T39}, the Gaussian model attains the lowest historical cost in 38 (67.9\%), the joint model in 16 (28.6\%) and the independent model in only two. The mean regret, defined as the excess over the best model in each configuration, is 0.60\% for the Gaussian model, 1.58\% for the joint model and 1.63\% for the independent model. Appendix Table~\ref{tab:T38} reports regret by experiment. The Gaussian model's apparent advantage reflects the pattern in Table~\ref{tab:T32}: it buys 48.4~MW (18.3\%) less than the joint model at the benchmark prices, and at the highest emergency price 377.0~MW (61.0\%) less. That is, an evaluation year with few emergencies rewards under-insurance, which is precisely the feature of historical evaluation emphasised in Section~\ref{disc}.
+
+\T{36}
+\T{39}
+\T{32}
+\picw{11}{.9}{Sensitivity of the optimal policies to the economic parameters: (a) optimal reserve and (b) expected hourly cost under each price specification, (c) reserve response to the emergency balancing penalty and (d) expected emergency energy.}{fig:sens}
+
+Figure~\ref{fig:sens} traces the response of the policies to the price experiments of Table~\ref{tab:T19}. Reserve rises monotonically with the emergency price for the empirical models, from 144~MW at 1,000~DKK/MWh to 392 and 618~MW at 6,000 and 10,000 for model C, whereas the Gaussian model moves only from 184 to 241~MW, since in its world extreme requirements are very unlikely. The complete grid of 168 optimisations and its 100~MW slice are Appendix Tables~\ref{tab:T30} and~\ref{tab:T31}; Appendix Tables~\ref{tab:T33}--\ref{tab:T35} and~\ref{tab:T37} report the historical evaluation sample, the dispatch validation and the baseline and comprehensive historical evaluations.
+
+\subsection{Matched permutation experiments}\label{matched}
+We now turn to the matched experiments in which the margins are identical and only the pairing differs. Table~\ref{tab:T44} summarises the optimisation for the full training sample. The joint benchmark buys 264.90~MW; across 100 unrestricted permutations the mean purchase is 240.83~MW (standard deviation 8.18~MW, 2.5--97.5\% range 226.22--254.83~MW), a reduction of 24.07~MW (9.1\%). Procurement cost falls by 72.20~DKK/h, expected activation by 1.51~MWh, whereas expected emergency energy rises by 0.008~MWh, so the permuted policy trades a 5.7\% lower expected cost (8,225 against 8,726~DKK/h) for a very slightly higher emergency probability (0.828\% against 0.821\%). The full table of optima is Appendix Table~\ref{tab:T43}; for the screened sample see Appendix Table~\ref{tab:T53} and the comparison of training treatments in Appendix Table~\ref{tab:T54}.
+
+\T{44}
+
+The matched historical evaluation is in Table~\ref{tab:T47}. On the 2019 evaluation record the unrestricted permutations lower annual procurement cost by 632,502~DKK (9.1\%), reduce annual activation cost by 22,697~DKK, raise annual emergency cost by 226,973~DKK (2.3\%) and lower the annual total by 428,226~DKK (0.63\%). The number of hours with emergency supply rises from 39 to an average of 41.1 (range 40--43). The 99th percentile of hourly cost is practically unchanged (41,904 against 41,832~DKK) whereas its 99.9th percentile rises by 8.4\%, from 227,658 to 246,780~DKK: the savings are in the body of the cost distribution and the additional exposure is in the tail. Appendix Table~\ref{tab:T45} gives the underlying evaluation summary and Appendix Table~\ref{tab:T46} the annual contrasts.
+
+\T{47}
+
+Table~\ref{tab:T48} gives the frequency of each outcome across the 100 replications. All 100 permuted policies purchase less reserve, cost less in the full evaluation year and require more emergency energy; 99 of 100 have more hours with emergency supply and none has fewer. The outcome ``lower cost and higher emergency energy'' therefore occurs in every replication. The Appendix reports the contribution of the flagged evaluation hours to these contrasts (Appendix Tables~\ref{tab:T49} and~\ref{tab:T50}) and the eleven flagged hours of 2019 individually (Appendix Table~\ref{tab:T51}).
+
+\T{48}
+
+\input{sections/orig/results_4}
+
+\input{sections/orig/results_5}

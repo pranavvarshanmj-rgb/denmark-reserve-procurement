@@ -1,0 +1,10 @@
+Table,Column,Missing_cells
+68,Episode_date,4
+69,Start_UTC,2
+69,End_UTC,2
+63,Lower_reserve_pct,4
+63,Lower_cost_pct,4
+63,Higher_cost_pct,4
+63,Equivalent_cost_pct,4
+63,Higher_emergency_pct,4
+63,Lower_cost_higher_emergency_pct,4

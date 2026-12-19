@@ -1,0 +1,21 @@
+\subsection{Why the starting quantity matters}\label{quantcurve}
+The decomposition can be made exact for any two DK1 quantities $q_L<q_H$ at the same transfer limit. Write $\widehat P_T$ for the empirical frequency over evaluation hours. Integrating the slope of the positive-part function yields
+\begin{equation}
+ \overline C_T(q_L)-\overline C_T(q_H)=
+ \int_{q_L}^{q_H}\left[(b-a)\widehat P_T(w>z)-c_1\right]\,dz .
+ \label{integral}
+\end{equation}
+Each megawatt withdrawn saves $c_1$ per hour. Its expected replacement cost depends on the proportion of hours in which that particular megawatt would have been dispatched. A single historical shortfall of exceptional size contributes at most one count to the frequency at any given threshold.
+
+At 264.90 MW only two evaluation hours have $w$ above the contracted quantity. At 240.83 MW there are four. At 212.41 MW there are seven, rising to fifteen at 188.21 MW. The benchmark cost ratio implies a break-even count of $8,760/900=9.73$ hours. Reducing capacity through the first interval therefore saves money throughout that interval. The second interval crosses the point where the additional expected balancing cost of removing another megawatt exceeds the saving on capacity.
+
+\picw{curve}{.9}{Historical cost above the minimum with DK2 capacity fixed at zero. Teal denotes full training and orange screened training. J is the joint quantity, U and C the unrestricted and calendar mean quantities. Black markers use evaluation data in hindsight. The curves evaluate quantities individually, whereas Table~\ref{main} averages policy costs.}{curve}
+
+Figure~\ref{curve} evaluates this argument directly. Holding DK2 purchases at zero, the least-cost quantity selected with knowledge of all 2019 outcomes is 205.54 MW. Excluding flagged evaluation observations changes that quantity to 205.51 MW. The corresponding minima differ substantially in level, at 7,620.55 and 7,032.67 DKK/h. This calculation uses information unavailable when fitting the policies. Its purpose is to explain the geometry of the historical comparison. Neither minimum enters the choice of training distribution.
+
+A further implication follows by holding all fitted decisions fixed and varying only the price at which the evaluation accounts are settled. For a mean reserve difference $\Delta q<0$ and an emergency increase $\Delta U>0$ in MWh per hour, the break-even emergency price is
+\begin{equation}
+ b^{*}=a-\frac{c_1\Delta q}{\Delta U}. \label{price}
+\end{equation}
+For unrestricted matching on the full evaluation year this price falls from 8,660 DKK/MWh with full training to 2,644 DKK/MWh with screened training. For calendar matching the corresponding figures are 9,265 and 2,734 DKK/MWh. In R04 the calendar value is 2,979 DKK/MWh, only 21 DKK below the assumed emergency price. The near tie in that comparison is consequently sensitive even to small changes in the accounting price. Re-optimising at another price changes the policies themselves, an issue taken up in Section~\ref{econ}.
+

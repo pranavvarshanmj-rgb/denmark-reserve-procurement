@@ -1,0 +1,22 @@
+\subsection{Economic parameters and re-optimisation}\label{econ}
+The broader simulation exercise repeats optimisation for seven price specifications, eight transfer limits and three scenario models. Table~\ref{sense} reports the 100 MW slice of these 168 historical evaluations. The policies in each row face the same prices in training and evaluation. Unlike equation~\eqref{price}, this exercise allows capacity and its location to respond to the assumed price.
+
+\tabstart{Re-optimised simulation policies at 100 MW of exchange}{sense}
+\begin{adjustbox}{max width=\columnwidth}\begin{tabular}{lrrrrrr}
+\toprule
+&\multicolumn{3}{c}{Reserve (MW)}&\multicolumn{3}{c}{Historical cost (DKK/h)}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Specification&A&B&C&A&B&C\\\midrule
+Benchmark&244.04&216.06&264.44&7,664&7,627&7,707\\
+$c_1=c_2=27$&114.79&163.42&128.16&11,192&11,401&11,076\\
+$a=150$&253.46&217.27&273.70&4,797&4,745&4,843\\
+$a=600$&230.51&213.07&246.84&13,409&13,388&13,439\\
+$b=1,000$&129.14&184.25&144.04&6,744&6,750&6,711\\
+$b=6,000$&378.80&229.35&392.07&9,091&8,824&9,122\\
+$b=10,000$&685.31&240.61&617.59&11,294&10,380&11,183\\\bottomrule
+\end{tabular}\end{adjustbox}
+\tabend{Author's calculations. A, B and C denote independent empirical, correlated Gaussian and joint empirical simulation. Each row changes only the displayed coefficients. Costs are rounded to the nearest DKK/h.}
+
+At the highest emergency price, model A buys 67.72 MW more than model C. This reverses the ordering in the benchmark simulation. It also explains why the directional consistency in the matched experiment must be qualified by its prices and sampling design. At very high penalties the optimiser gives greater weight to a few extreme draws, and independent resampling can pair large positive observations that were never recorded together. The simulated margins can also differ. The table alone cannot separate those two explanations.
+
+The equal-price experiment changes both the level and geographical pattern of incentives. It raises the cheaper price from 3 to 27 and lowers the more expensive one from 51 to 27 DKK/MW/h. The sufficient condition in equation~\eqref{bound} no longer establishes an all-DK1 solution. Differences between that row and the benchmark therefore reflect a change in the economics of location as well as in the overall quantity purchased.

@@ -1,0 +1,110 @@
+{
+    "05_Results/02_Data_Quality_Assessment/Table_15_Optimisation_Input_Validation.csv": {
+        "size_bytes": 370,
+        "sha256": "625c04171d5e5e9861b714a45a601862090f11b733d676114038919eced7cedb"
+    },
+    "05_Results/03_Model_Parameters/Table_16_Transfer_Capacity_Experiments.csv": {
+        "size_bytes": 174,
+        "sha256": "ddb5328801db5e9be2a5bef169618070bf2e30858ed30bf06990fa04775c4d63"
+    },
+    "05_Results/03_Model_Parameters/Table_17_Historical_Reserve_Costs.csv": {
+        "size_bytes": 250,
+        "sha256": "430827aedfcc764c4524879f56d26b66a67252f1498a8a8fda58e77faa32e73f"
+    },
+    "05_Results/03_Model_Parameters/Table_18_Economic_Model_Parameters.csv": {
+        "size_bytes": 303,
+        "sha256": "54978fa2b3c4f13123ecfadd322d7c2c321021542c71439055c223621ea00d53"
+    },
+    "05_Results/03_Model_Parameters/Table_19_Economic_Sensitivity_Design.csv": {
+        "size_bytes": 392,
+        "sha256": "d80f9e152f85e01e57e350077366959e40a5833e0ab74f3035278c5ce0cb2a26"
+    },
+    "05_Results/04_Optimisation_Results/Table_20_Optimisation_Benchmarks.csv": {
+        "size_bytes": 383,
+        "sha256": "c22fe676c2dff5afe61cd0a770320630a7c6e7f20aaa444c401b7c96d706f72e"
+    },
+    "05_Results/04_Optimisation_Results/Table_21_Stochastic_Benchmarks.csv": {
+        "size_bytes": 234,
+        "sha256": "abf9d8ed040bfdf841386d13c8d9516867d2eb72c98c2dc2e9cec2a56442a987"
+    },
+    "05_Results/04_Optimisation_Results/Table_22_Pilot_Optimisation_Results.csv": {
+        "size_bytes": 929,
+        "sha256": "835b30d6a73b4ba29cb75a5180c3970e1064ef02021b226555d043e33cc91649"
+    },
+    "05_Results/04_Optimisation_Results/Table_23_Scenario_Convergence_Detailed.csv": {
+        "size_bytes": 15696,
+        "sha256": "e183d650636eaa9e64cfc31501580894fc0f71f8be1ef8318e02222533369fc4"
+    },
+    "05_Results/04_Optimisation_Results/Table_24_Scenario_Convergence_Summary.csv": {
+        "size_bytes": 3437,
+        "sha256": "a5d2281704ce183c5793efdcb161f03d439f945b635386a18a305e3507130bb3"
+    },
+    "05_Results/04_Optimisation_Results/Table_25_Solver_Equivalence_Verification.csv": {
+        "size_bytes": 2526,
+        "sha256": "dda2b7de954c15f0f9c95990a22495b9fcdfe2018406bc48bf7992ccca1d40eb"
+    },
+    "05_Results/04_Optimisation_Results/Table_26_Full_Scale_Optimisation.csv": {
+        "size_bytes": 1159,
+        "sha256": "7854ec1cf5cf9b3e6abeed8738c97c82e73319ed1995c5f2263f2a95406d1ae8"
+    },
+    "05_Results/05_Sensitivity_Analysis/Table_27_Transmission_Capacity_Sensitivity.csv": {
+        "size_bytes": 7064,
+        "sha256": "1705ad9d69284141a12e7ddd6cf5b4a3ac9bdf4a1293c3fe7a4046a14bbe91ee"
+    },
+    "05_Results/05_Sensitivity_Analysis/Table_28_Economic_Value_of_Interconnection.csv": {
+        "size_bytes": 9774,
+        "sha256": "c0ab59898e7ef0c49c67a2c624979143de757825a563f2e9c8bdd491eb86efd3"
+    },
+    "05_Results/05_Sensitivity_Analysis/Table_29_Economic_Benefit_Saturation.csv": {
+        "size_bytes": 1845,
+        "sha256": "abd20cd9a765fe6fa83b851a3a820ab3b8f61acdc5ffe681dd334881408748b1"
+    },
+    "05_Results/05_Sensitivity_Analysis/Table_30_Economic_Sensitivity_Full.csv": {
+        "size_bytes": 52968,
+        "sha256": "011b818b04190c221509048709f48c042af799f0b898072cb85c58adedd2c06b"
+    },
+    "05_Results/05_Sensitivity_Analysis/Table_31_Economic_Sensitivity_100MW.csv": {
+        "size_bytes": 7010,
+        "sha256": "aa5a8a8fe4cac1b23dc44a35e0d92b3fa462248f59fb699541c3c6142169dc35"
+    },
+    "05_Results/05_Sensitivity_Analysis/Table_32_Reserve_Procurement_Discrepancies.csv": {
+        "size_bytes": 1274,
+        "sha256": "354a2ec40e3089529cb40ce67746b836334a4541d0f2b8af4cd6c180016a5fb0"
+    },
+    "06_Figures/Figure_08_Scenario_Convergence.png": {
+        "size_bytes": 1545145,
+        "sha256": "e8f0b6319d1ec7109441b55ba1bbc4f06226a226dfd5c1ccc618cf1c1fba4937"
+    },
+    "06_Figures/Figure_08_Scenario_Convergence.pdf": {
+        "size_bytes": 36051,
+        "sha256": "4aa8e2b46cfd97883a62758729752df57faa1ec91f238acca08bd3250a96dc7a"
+    },
+    "06_Figures/Figure_09_Transmission_Reserve_Allocation.png": {
+        "size_bytes": 1504316,
+        "sha256": "e2c745295247f6ce3908732978df6cd78a948139e72473cc6da04e9e5f98f807"
+    },
+    "06_Figures/Figure_09_Transmission_Reserve_Allocation.pdf": {
+        "size_bytes": 35646,
+        "sha256": "bc554d5c90b029748a9c0c55414870460eb44b395d0ede516e283b14276cb3d9"
+    },
+    "06_Figures/Figure_10_Economic_Value_Interconnection.png": {
+        "size_bytes": 1534825,
+        "sha256": "ffd0b38928ce50c5e2faf6c5334f6f729f3385871472e41c9f303bee110e5e66"
+    },
+    "06_Figures/Figure_10_Economic_Value_Interconnection.pdf": {
+        "size_bytes": 37074,
+        "sha256": "e8c886d832f1e2be101f5dc05815e5765fdaae86f106e8a6d142fbc2afb41c7e"
+    },
+    "06_Figures/Figure_11_Economic_Parameter_Sensitivity.png": {
+        "size_bytes": 1434276,
+        "sha256": "0fa8a7f3ae14050e5610c6bce76ae040c8c0b8dd33f113bd315209f7fd8db040"
+    },
+    "06_Figures/Figure_11_Economic_Parameter_Sensitivity.pdf": {
+        "size_bytes": 35882,
+        "sha256": "55d4fc78669e1842212671449735c94ece7f22abb7069fe6a09cb26ed7c54fbd"
+    },
+    "05_Results/03_Model_Parameters/Optimisation_Parameters.json": {
+        "size_bytes": 3562,
+        "sha256": "8a6aa0857f1f911599878ce35a5be0a2786545ee71736f8e81b320b8399483cb"
+    }
+}

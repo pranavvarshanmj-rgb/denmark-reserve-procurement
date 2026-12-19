@@ -1,0 +1,9 @@
+\subsection{Network evidence and the exchange assumption}
+Figure~\ref{grid} locates the zones and the Great Belt link in the geographical network extract. The underlying PyPSA-Eur network is based on OpenStreetMap data \citep{xiong}. The extract contains 56 Danish nodes, 56 domestic alternating-current lines and one domestic direct-current link. Five alternating-current and six direct-current connections cross the national boundary. These counts describe the network representation used for geographical context. Its 2026 vintage precludes treating the map as an inventory of assets available in each historical hour.
+
+\pic{05}{.84}{Danish transmission network and domestic exchange. The map retains international links for orientation. Only exchange between DK1 and DK2 enters the optimisation. Network data from \citet{xiong}, with OpenStreetMap contributors and Natural Earth as credited on the map.}{grid}
+
+The domestic link has a nominal rating of 600 MW in the extract. The model uses a symmetric limit $F$ on incremental exchange. The benchmark of 100 MW represents one sixth of the nominal rating. It is a controlled assumption about the capacity left for balancing. Commercial schedules, outages, losses and competing claims on the link are outside the model. In particular, the map provides no estimate of the historical headroom available after day-ahead trading.
+
+Sensitivity calculations use limits of 0, 25, 50, 100, 150, 300, 450 and 600 MW. The end points correspond to isolated balancing and access to the full nominal rating. At intermediate settings, the exercise asks how the procurement decision changes as another increment of capacity becomes available. It cannot establish a financial return on building the interconnector, which would require investment costs, alternative uses of capacity and the value of exchanges with other countries.
+

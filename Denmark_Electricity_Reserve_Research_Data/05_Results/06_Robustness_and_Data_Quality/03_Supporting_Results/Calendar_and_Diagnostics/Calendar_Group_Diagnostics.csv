@@ -1,0 +1,3 @@
+Training_sample,Calendar_groups,Total_observations,Minimum_group_size,Maximum_group_size,Mean_group_size,Median_group_size,Flagged_observations,Empty_groups,Validation
+Full training,288,35063,113,128,121.74652777777777,124.0,28,0,PASS
+Unflagged training,288,35035,112,128,121.64930555555556,124.0,0,0,PASS

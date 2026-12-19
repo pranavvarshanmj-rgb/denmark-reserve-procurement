@@ -1,0 +1,14 @@
+\begin{table*}[!t]
+\caption{Validation of the three scenario models against the historical training sample.}\label{tab:T11}
+\centering\scriptsize
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{lrrrrrrrrrrrr}\toprule
+Model & Scen. & DK1 mean & DK2 mean & DK1 SD & DK2 SD & Pearson & Spearman & Kendall & Agg. SD & Agg. P95 & Agg. P99 & Agg. P99.9 \\\midrule
+Historical training & 35,063 & $-$0.80 & $-$0.879 & 55.88 & 37.32 & 0.139 & 0.258 & 0.177 & 71.37 & 73.38 & 124.66 & 332.64 \\
+A - Independent empirical & 100,000 & $-$0.91 & $-$0.876 & 56.39 & 37.29 & $-$0.004 & 0.002 & 0.001 & 67.46 & 66.07 & 114.90 & 316.54 \\
+B - Correlated Gaussian & 100,000 & $-$0.69 & $-$0.928 & 55.91 & 37.27 & 0.139 & 0.131 & 0.088 & 71.36 & 115.58 & 163.41 & 218.75 \\
+C - Joint empirical & 100,000 & $-$1.03 & $-$0.900 & 52.51 & 37.03 & 0.151 & 0.264 & 0.181 & 68.68 & 73.41 & 128.87 & 324.64 \\
+\bottomrule\end{tabular}
+\end{adjustbox}
+\par\smallskip{\footnotesize Source: author's calculations.}
+\end{table*}

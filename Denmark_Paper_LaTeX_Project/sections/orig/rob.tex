@@ -1,0 +1,59 @@
+\subsection{Tracing the observations across sources}
+Three checks address different possible explanations for the influence of extreme hours. The first concerns transcription. Comparing the four input series against the October 2020 release of \citet{opsd} gives 175,292 numerical comparisons with no discrepancy above $10^{-6}$ MW. This establishes agreement between the working levels and the published series. It says nothing about the accuracy of the original measurements.
+
+The second check moves one stage upstream. The 39 flagged hours span 19 calendar months. For each month the archived ENTSO-E actual load and day-ahead forecast files in the source release supply four comparisons per flagged hour. Of 156 comparisons, 154 agree. The two exceptions concern DK1 actual load at 15:00 and 16:00 UTC on 1 May 2019. The archived records contain zeros. The published values, 1,714.11 and 1,702.10 MW, lie exactly on the straight line connecting 1,726.12 MW at 14:00 to 1,690.09 MW at 17:00. This is consistent with linear interpolation. The endpoint values and the two intervening published values are all below the corresponding forecasts. Removing this episode in isolation has little effect on the economic comparison.
+
+The third check uses hourly gross consumption from the production and consumption settlement dataset of \citet{energinet}. The extract contains 87,648 zone-hour observations over 2015--2019. Settlement energy for a one-hour interval is divided by its duration to obtain average MW. Comparison with published load is restricted to common timestamps. For each zone and year, the reference distribution is the absolute difference between the two measures in hours outside the screen. The question is whether the discrepancy in a flagged hour is unusual for that zone in that year.
+
+\picw{16}{.97}{Discrepancies between published load and settlement consumption. The dashed threshold at one in the left panel represents the annual zonal 99th percentile for unflagged hours. The right panel follows DK1 on 4 November 2019 in UTC. Sources: \citet{opsd} and \citet{energinet}.}{external}
+
+Of the 39 regional observations that trigger the screen, 38 exceed the corresponding reference 99th percentile (Figure~\ref{external}). The exception is instructive. At 21:00 UTC on 26 February 2015, DK1 recorded 2,319.35 MW against a forecast of 1,758.70 MW. Settlement consumption was 2,346.15 MW. Both demand measures imply a large positive error. A rule that treated every flagged value as defective would remove a case in which the second series supports the direction and approximate size of the deviation.
+
+On 4 November 2019 the evidence differs. Published DK1 demand reached 4,952.33 MW against a forecast of 3,015.30 MW. Settlement consumption amounted to 3,155.91 MW. The gap of 1,796.42 MW was 4.69 times the regional reference percentile. The published value is present in the archived load file, so the discrepancy cannot be attributed to an error introduced when copying that value into the working file. Establishing why the series differ would require the underlying measurement conventions and revision history.
+
+There is also a statistical reason for caution. Both the screening variable and the discrepancy with settlement consumption contain published demand. Conditioning on the first can select unusually large values of the second even without a distinct class of erroneous observations. The fraction 38 out of 39 is descriptive evidence of disagreement within a selected group. It cannot be read as an estimated probability of measurement error. No settlement observations are substituted into the primary demand series.
+
+\subsection{Influence of evaluation episodes}
+Across the complete evaluation year the joint full-training policy requires 3,332.66 MWh of emergency energy in 39 hours. This count happens to equal the number of flagged hours in the entire five-year record. The sets are different. Of the eleven flagged hours in 2019, only one requires emergency supply under this policy. The other 38 emergency hours occur outside the screen.
+
+In the exceptional hour on 4 November the DK2 error was $-11.94$ MW. Offsetting that surplus against the DK1 deficit left 1,925.09 MWh to cover. The entire 264.90 MW contract was activated for one hour. The remaining 1,660.19 MWh cost 4,980,570 DKK at the illustrative emergency price. The hour accounts for 49.82\% of emergency energy and 7.50\% of annual modelled cost. The five largest emergency contributions together account for 70.71\% of the annual emergency volume.
+
+A second example shows why an error threshold alone is a poor guide to location-specific exposure. At 16:00 UTC on 23 March 2019, DK2 demand exceeded forecast by 380.55 MW and DK1 was 15.81 MW below forecast. Even with a full transfer of 100 MW, a local DK2 requirement of 280.55 MW remained. Only 84.19 MW of contracted DK1 activation was needed to complete the transfer alongside the local surplus. Purchasing more in DK1 would have had no effect on this residual requirement.
+
+\picw{17}{.97}{Concentration and influence. Panel (a) orders the 39 emergency hours by volume. Panel (b) reports the change in the mean policy cost gap after excluding each evaluation episode. Panel (c) compares individual and simultaneous training exclusions for the joint policy.}{influence}
+
+Removing the November spike reduces the unrestricted cost gap from $-48.88$ to $-56.30$ DKK/h under full training. Under screened training the gap falls from 11.01 to 3.56 DKK/h. The calendar gaps move from $-41.53$ to $-47.64$ and from 6.72 to 0.41 DKK/h respectively. No individual evaluation episode reverses any of these mean rankings. Each of the other three episodes changes the corresponding gaps by less than 0.04 DKK/h in absolute value.
+
+The limited influence of the largest hour on the comparison follows from equation~\eqref{integral}. When the shortfall exceeds both quantities, the difference in emergency energy is exactly the difference in reserves. For the full-training unrestricted comparison this amounts to 24.07 MWh on average. Increasing the recorded shortfall further raises both policies' emergency bills by the same amount. An hour that dominates absolute costs can consequently make a much smaller contribution to the difference between them.
+
+The mean conceals variation across rearrangements. For calendar permutation with screened training, removing the November hour raises the fraction of policies cheaper than the joint benchmark from 10\% to 62\%. With all flagged evaluation hours removed the fraction remains 62\%. In that last comparison the median difference is $-1.32$ DKK/h and the mean is $+0.48$ DKK/h. The more expensive outcomes have sufficient magnitude to outweigh the more frequent savings. The percentage of replications producing a saving is consequently a poor substitute for the expected size of that saving.
+
+\subsection{Influence of training episodes}
+The training exercise removes one complete episode at a time, re-estimates the joint reserve decision and evaluates it against the same full year. Of the 20 individual exclusions, six leave capacity unchanged, twelve reduce it by 0.46 MW and two reduce it by 3.24 MW. The two largest changes follow removal of the episodes on 8 May and 19 June 2017. Each lowers historical mean cost by 7.72 DKK/h and raises annual emergency energy by 6.48 MWh.
+
+Adding the twenty individual reductions gives 12 MW. Removing all 28 flagged hours simultaneously reduces capacity by 52.49 MW, from 264.90 to 212.41 MW. The 40.49 MW difference between these calculations is a property of the order statistic. Each single deletion starts from the same ranked sample and can move the solution repeatedly across the same small gap between neighbouring values. Simultaneous deletion moves the selected observation through a longer stretch of the ordered record. The sizes of the intervening gaps differ. Summing separate deletions therefore has no general justification as a measure of the joint effect.
+
+The distinction has a sizeable monetary consequence. Switching between the two joint policies over the complete evaluation year reduces expenditure by 737,917 DKK and adds 237.60 MWh of emergency energy. This compares two treatments of training observations under the same pairing rule. It is different from the 59.90 DKK/h change in the advantage of unrestricted permutation, which compares differences between methods. Keeping those two quantities separate prevents a saving due to lower overall procurement from being attributed to a change in dependence alone.
+
+\subsection{Economic parameters and re-optimisation}\label{econ}
+The broader simulation exercise repeats optimisation for seven price specifications, eight transfer limits and three scenario models. Table~\ref{sense} reports the 100 MW slice of these 168 historical evaluations. The policies in each row face the same prices in training and evaluation. Unlike equation~\eqref{price}, this exercise allows capacity and its location to respond to the assumed price.
+
+\tabstart{Re-optimised simulation policies at 100 MW of exchange}{sense}
+\begin{adjustbox}{max width=\columnwidth}\begin{tabular}{lrrrrrr}
+\toprule
+&\multicolumn{3}{c}{Reserve (MW)}&\multicolumn{3}{c}{Historical cost (DKK/h)}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Specification&A&B&C&A&B&C\\\midrule
+Benchmark&244.04&216.06&264.44&7,664&7,627&7,707\\
+$c_1=c_2=27$&114.79&163.42&128.16&11,192&11,401&11,076\\
+$a=150$&253.46&217.27&273.70&4,797&4,745&4,843\\
+$a=600$&230.51&213.07&246.84&13,409&13,388&13,439\\
+$b=1,000$&129.14&184.25&144.04&6,744&6,750&6,711\\
+$b=6,000$&378.80&229.35&392.07&9,091&8,824&9,122\\
+$b=10,000$&685.31&240.61&617.59&11,294&10,380&11,183\\\bottomrule
+\end{tabular}\end{adjustbox}
+\tabend{Author's calculations. A, B and C denote independent empirical, correlated Gaussian and joint empirical simulation. Each row changes only the displayed coefficients. Costs are rounded to the nearest DKK/h.}
+
+At the highest emergency price, model A buys 67.72 MW more than model C. This reverses the ordering in the benchmark simulation. It also explains why the directional consistency in the matched experiment must be qualified by its prices and sampling design. At very high penalties the optimiser gives greater weight to a few extreme draws, and independent resampling can pair large positive observations that were never recorded together. The simulated margins can also differ. The table alone cannot separate those two explanations.
+
+The equal-price experiment changes both the level and geographical pattern of incentives. It raises the cheaper price from 3 to 27 and lowers the more expensive one from 51 to 27 DKK/MW/h. The sufficient condition in equation~\eqref{bound} no longer establishes an all-DK1 solution. Differences between that row and the benchmark therefore reflect a change in the economics of location as well as in the overall quantity purchased.

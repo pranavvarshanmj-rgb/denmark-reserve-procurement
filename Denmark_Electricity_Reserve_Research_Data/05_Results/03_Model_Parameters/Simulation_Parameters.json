@@ -1,0 +1,52 @@
+{
+    "random_seed": 42,
+    "permutation_seed": 2026,
+    "scenarios_per_model": 100000,
+    "number_of_permutations": 500,
+    "training_observations": 35063,
+    "testing_observations": 8760,
+    "training_unflagged": 35035,
+    "training_period": "2015-2018",
+    "testing_period": "2019",
+    "error_definition": "Actual minus forecast",
+    "measurement_unit": "MW",
+    "mean_vector": [
+        -0.7984453697629982,
+        -0.8785933890425806
+    ],
+    "covariance_matrix": [
+        [
+            3122.5467080873045,
+            289.236574808215
+        ],
+        [
+            289.236574808215,
+            1392.9245652907973
+        ]
+    ],
+    "correlation_matrix": [
+        [
+            1.0,
+            0.13868673991924088
+        ],
+        [
+            0.13868673991924088,
+            1.0
+        ]
+    ],
+    "cholesky_matrix": [
+        [
+            55.87975221927263,
+            0.0
+        ],
+        [
+            5.176053280860089,
+            36.96123696150462
+        ]
+    ],
+    "python_version": "3.13.18",
+    "numpy_version": "2.4.6",
+    "pandas_version": "2.2.3",
+    "scipy_version": "1.16.3",
+    "matplotlib_version": "3.10.0"
+}

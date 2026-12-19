@@ -1,0 +1,10 @@
+{
+  "title": "Replication data and code for: Spatial dependence and the cost of electricity reserve procurement - A data-driven stochastic optimisation study of Denmark",
+  "upload_type": "dataset",
+  "description": "Data, Python notebooks, GIS network files, result tables and figures supporting the manuscript 'Spatial dependence and the cost of electricity reserve procurement: A data-driven stochastic optimisation study of Denmark'. Covers hourly load and forecast data for the Danish price areas DK1 and DK2 (2015-2019), stochastic scenario generation, two-stage reserve optimisation, out-of-sample economic evaluation and robustness checks.",
+  "creators": [
+    {"name": "Jothimani, Pranav Varshan Mohanraj", "orcid": "0009-0009-7650-7493"}
+  ],
+  "keywords": ["electricity reserves", "stochastic optimisation", "Denmark", "spatial dependence", "GIS", "forecast errors"],
+  "language": "eng"
+}

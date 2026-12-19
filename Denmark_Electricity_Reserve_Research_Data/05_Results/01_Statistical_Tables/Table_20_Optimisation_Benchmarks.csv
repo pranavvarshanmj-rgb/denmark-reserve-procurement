@@ -1,0 +1,6 @@
+Test,Capacity (MW),DK1 reserve (MW),DK2 reserve (MW),Expected cost (DKK),Calculated cost (DKK),Balance residual,Validation
+Zero forecast errors,0,-0.0,-0.0,0,0.0,0.0,PASS
+Isolated regions,0,50.0,30.0,25680,25680.0,0.0,PASS
+Unrestricted sharing,100,80.0,-0.0,24240,24240.0,0.0,PASS
+Restricted sharing,30,30.0,50.0,26640,26640.0,0.0,PASS
+Offsetting errors,100,-0.0,-0.0,0,0.0,0.0,PASS

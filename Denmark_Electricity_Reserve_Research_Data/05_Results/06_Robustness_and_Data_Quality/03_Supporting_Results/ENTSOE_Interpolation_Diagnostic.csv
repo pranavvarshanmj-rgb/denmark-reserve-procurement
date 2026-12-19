@@ -1,0 +1,5 @@
+utc_timestamp,Zone,Variable,Published_MW,Source_MW,Source_file,Source_SHA256,Difference_MW,Absolute_difference_MW,Source_zero,Sample,Verification,Interpolated_MW,Interpolation_residual_MW
+2019-05-01 14:00:00+00:00,DK1,Actual,1726.12,1726.12,2019_5_ActualTotalLoad.csv,7e280a5fac7856c0ac5b31082daf2238bd748861c7c89e8572dfa5e01d15a1d4,0.0,0.0,False,Evaluation,Match,1726.12,0.0
+2019-05-01 15:00:00+00:00,DK1,Actual,1714.11,0.0,2019_5_ActualTotalLoad.csv,7e280a5fac7856c0ac5b31082daf2238bd748861c7c89e8572dfa5e01d15a1d4,1714.11,1714.11,True,Evaluation,Discrepancy,1714.11,0.0
+2019-05-01 16:00:00+00:00,DK1,Actual,1702.1,0.0,2019_5_ActualTotalLoad.csv,7e280a5fac7856c0ac5b31082daf2238bd748861c7c89e8572dfa5e01d15a1d4,1702.1,1702.1,True,Evaluation,Discrepancy,1702.1,0.0
+2019-05-01 17:00:00+00:00,DK1,Actual,1690.09,1690.09,2019_5_ActualTotalLoad.csv,7e280a5fac7856c0ac5b31082daf2238bd748861c7c89e8572dfa5e01d15a1d4,0.0,0.0,False,Evaluation,Match,1690.09,0.0

@@ -1,0 +1,36 @@
+\subsection{RQ3. The cost of acting on the estimated distribution}\label{rq3}
+The three simulation policies provide a first comparison on the complete evaluation year. The Gaussian policy purchases the least reserve and has the lowest historical expenditure of the three. It also requires the most emergency energy (Table~\ref{sim}). This result illustrates why an evaluation based solely on historical mean expenditure would favour a model that misses an important feature of the observed upper tail.
+
+\tabstart{Performance of the simulated policies on the same 8,760 hours in 2019}{sim}
+\begin{adjustbox}{max width=\columnwidth}\begin{tabular}{lrrrr}
+\toprule
+Scenario model & Reserve & Cost & Emergency & Hours with\\
+ & MW & DKK/h & MWh & emergency\\\midrule
+A. Independent empirical &244.04&7,663.80&3,393.15&41\\
+B. Correlated Gaussian &216.06&7,626.58&3,544.70&44\\
+C. Joint empirical resample &264.44&7,706.64&3,333.58&39\\\bottomrule
+\end{tabular}\end{adjustbox}
+\tabend{Author's calculations. Simulation C assigns random multiplicities to the training pairs. Its purchase differs by 0.46 MW from the exact joint benchmark of 264.90 MW used below.}
+
+The matched comparison removes the difference in marginal sampling weights. Table~\ref{main} gives all eight contrasts. Each row compares a mean across fitted alternatives with its own joint reference. A negative cost entry favours the alternative. A positive emergency entry means the alternative draws more energy from the expensive residual source.
+
+\tabstart{Matched policy differences at the benchmark transfer limit}{main}
+\begin{adjustbox}{max width=\columnwidth}\begin{tabular}{llrrrrr}
+\toprule
+Sample & Rule & $\Delta q$ & $\Delta C$ & $\Delta U$ & $\Delta U$ & Cheaper\\
+& & MW & DKK/h & MWh/1,000 h & \% & \%\\\midrule
+R01 & Unrestricted &$-24.07$&$-48.88$&8.64&2.27&100\\
+& Calendar &$-19.81$&$-41.53$&6.63&1.74&100\\
+R02 & Unrestricted &$-24.07$&$-56.28$&5.90&3.08&100\\
+& Calendar &$-19.81$&$-47.62$&4.37&2.29&100\\
+R03 & Unrestricted &$-24.20$&11.01&30.96&7.60&4\\
+& Calendar &$-20.50$&6.72&25.26&6.20&10\\
+R04 & Unrestricted &$-24.20$&3.65&28.24&13.30&40\\
+& Calendar &$-20.50$&0.48&22.95&10.81&62\\\bottomrule
+\end{tabular}\end{adjustbox}
+\tabend{Author's calculations. R01 retains all hours, R02 screens evaluation, R03 screens training and R04 screens both. Cheaper denotes the percentage of the 100 replications with lower mean cost than the joint benchmark. Changes in quantities are alternative minus joint.}
+
+On the complete record the unrestricted policy saves 72.20 DKK/h in reserve purchases. Its additional emergency cost is 25.91 DKK/h, partly offset by a decline of 2.59 DKK/h in contracted activation. The net saving of 48.88 DKK/h is equivalent to 428,226 DKK across the 8,760 hours of the evaluation year, or 0.63\% of benchmark cost. This is an arithmetic conversion of the historical difference under fixed prices. It is not a projection of annual savings in other years.
+
+After training exclusions the procurement saving increases slightly to 72.59 DKK/h. Additional emergency expenditure rises to 92.89 DKK/h and avoided activation expenditure to 9.29 DKK/h. The net result is an increase of 11.01 DKK/h. The change in the ranking therefore arises almost entirely from the cost of covering the extra shortfall. Capacity reductions of similar size have different consequences because they occur at different points on the distribution of requirements.
+

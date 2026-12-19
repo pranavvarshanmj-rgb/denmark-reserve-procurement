@@ -1,0 +1,271 @@
+{
+    "Research_part": "05",
+    "Hash_algorithm": "SHA-256",
+    "Files_excluding_manifest": 44,
+    "Files": [
+        {
+            "Path": "05_Results/02_Data_Quality_Assessment/Table_33_Historical_Evaluation_Sample.csv",
+            "Category": "Research table",
+            "Size_bytes": 1041,
+            "SHA256": "ae2edd39c829b52e968551aa4d4e9fbdb17d28602950d3730c11fa9e1d8202c8"
+        },
+        {
+            "Path": "05_Results/02_Data_Quality_Assessment/Table_34_Historical_Dispatch_Validation.csv",
+            "Category": "Research table",
+            "Size_bytes": 73046,
+            "SHA256": "64ad0290d300866eeaaf9cf330882be3bae4540e3579cad37c4914b36f184ab2"
+        },
+        {
+            "Path": "05_Results/04_Optimisation_Results/Table_35_Baseline_Historical_Evaluation.csv",
+            "Category": "Research table",
+            "Size_bytes": 1382,
+            "SHA256": "27c1534ac8c094527d602c2402f15fbbcc6e6eb048f377c8fe3a128b7e9e6b8c"
+        },
+        {
+            "Path": "05_Results/04_Optimisation_Results/Table_36_Historical_Economic_Differences.csv",
+            "Category": "Research table",
+            "Size_bytes": 524,
+            "SHA256": "68422c1f9ab3a85097095a8f048d651a77760a8128a0195c2edd86cb835b5788"
+        },
+        {
+            "Path": "05_Results/04_Optimisation_Results/Table_37_Comprehensive_Historical_Evaluation.csv",
+            "Category": "Research table",
+            "Size_bytes": 66412,
+            "SHA256": "570b1a29f09cb8010fc90fdcc90ff921b328fefb3aa33af895f9a5b08880571b"
+        },
+        {
+            "Path": "05_Results/04_Optimisation_Results/Table_38_Economic_Regret_and_Relative_Performance.csv",
+            "Category": "Research table",
+            "Size_bytes": 95165,
+            "SHA256": "5da3ac5c19449d54c867a6c79174adf3150c4f8cb4ad202a8baaa4c735768e10"
+        },
+        {
+            "Path": "05_Results/04_Optimisation_Results/Table_39_Economic_Regret_Summary.csv",
+            "Category": "Research table",
+            "Size_bytes": 545,
+            "SHA256": "a81d9d4ae1f2e6296212cb5e71a2eb22a6dd14be831e4923e1bbcfb32e7d0ec4"
+        },
+        {
+            "Path": "05_Results/01_Statistical_Tables/Table_40_Matched_Marginal_Diagnostics.csv",
+            "Category": "Research table",
+            "Size_bytes": 27340,
+            "SHA256": "03b48222eca6e935fd79d08b2d0396174dbac2bf7baf3d9f59ae1abb7813f154"
+        },
+        {
+            "Path": "05_Results/01_Statistical_Tables/Table_41_Matched_Marginal_Statistical_Comparison.csv",
+            "Category": "Research table",
+            "Size_bytes": 1728,
+            "SHA256": "c1ad33276fe42d77f9550d4406454492bded984809154946a0ef4c3a40e577ff"
+        },
+        {
+            "Path": "05_Results/04_Optimisation_Results/Table_42_Matched_Solver_Verification.csv",
+            "Category": "Research table",
+            "Size_bytes": 2103,
+            "SHA256": "354b1a4e36b16727dce2938bba519601792995ec27cea7e386359e668ea648a2"
+        },
+        {
+            "Path": "05_Results/04_Optimisation_Results/Table_43_Matched_Marginal_Optimisation.csv",
+            "Category": "Research table",
+            "Size_bytes": 31899,
+            "SHA256": "0a1a02c6826b8c8ceb9892fe71bfc7351e0342d0b5f67f121f4daf56a1056240"
+        },
+        {
+            "Path": "05_Results/04_Optimisation_Results/Table_44_Matched_Optimisation_Summary.csv",
+            "Category": "Research table",
+            "Size_bytes": 1212,
+            "SHA256": "e3d4e7cd061904886f83580e97a58b1fe10880acc4711bc762bc885b591624b6"
+        },
+        {
+            "Path": "05_Results/04_Optimisation_Results/Table_45_Matched_Historical_Evaluation.csv",
+            "Category": "Research table",
+            "Size_bytes": 34567,
+            "SHA256": "5ac380e031ed21e0515590aa5877bb06bfda9e83f47b14785f54505b5c5d0463"
+        },
+        {
+            "Path": "05_Results/05_Sensitivity_Analysis/Table_46_Matched_Economic_Differences.csv",
+            "Category": "Research table",
+            "Size_bytes": 52213,
+            "SHA256": "9ccc3a7a6f9fd47315d9d2e93d28f00447ddc302770ffa7414b0373d91aba3a7"
+        },
+        {
+            "Path": "05_Results/05_Sensitivity_Analysis/Table_47_Matched_Economic_Summary.csv",
+            "Category": "Research table",
+            "Size_bytes": 2166,
+            "SHA256": "11ae7656e2aabaa133f0cb8a032f12ee91a1357e7ff9da6aaccedb13bdf3a24f"
+        },
+        {
+            "Path": "05_Results/05_Sensitivity_Analysis/Table_48_Matched_Economic_Ranking.csv",
+            "Category": "Research table",
+            "Size_bytes": 602,
+            "SHA256": "e5d2cd70218b9305c7832e7173f32801b14cdd7c5c508ae59801c639f6927f80"
+        },
+        {
+            "Path": "05_Results/05_Sensitivity_Analysis/Table_49_Extreme_Observation_Contribution.csv",
+            "Category": "Research table",
+            "Size_bytes": 24386,
+            "SHA256": "b5f1460df21917d5c6580dc2116b94aa02e9688b6494d1b2f860b3e118daca46"
+        },
+        {
+            "Path": "05_Results/05_Sensitivity_Analysis/Table_50_Extreme_Contribution_Summary.csv",
+            "Category": "Research table",
+            "Size_bytes": 1017,
+            "SHA256": "260d842899d5662e793bbf1bd3b422d0287d7217e01947c7392d710ccbba48cd"
+        },
+        {
+            "Path": "05_Results/05_Sensitivity_Analysis/Table_51_Flagged_Historical_Observations.csv",
+            "Category": "Research table",
+            "Size_bytes": 1903,
+            "SHA256": "34ae67e09fdee430fc24eda8a4e8a130e1a1c5d7e330ff2b55105d152f9a1cd8"
+        },
+        {
+            "Path": "05_Results/05_Sensitivity_Analysis/Table_52_Unflagged_Matched_Diagnostics.csv",
+            "Category": "Research table",
+            "Size_bytes": 20638,
+            "SHA256": "ff30552adc6ae0a2cd01c3deb941d386146a8aaa48d5ca3f809d52fdb562a16f"
+        },
+        {
+            "Path": "05_Results/05_Sensitivity_Analysis/Table_53_Unflagged_Reserve_Optimisation.csv",
+            "Category": "Research table",
+            "Size_bytes": 33348,
+            "SHA256": "c34b46ff6c82ec80cad21fc4b33dd7c539ab2561b77abfe8513827edf56d5ba7"
+        },
+        {
+            "Path": "05_Results/05_Sensitivity_Analysis/Table_54_Training_Robustness_Comparison.csv",
+            "Category": "Research table",
+            "Size_bytes": 769,
+            "SHA256": "f85df14455995eb00c41ba72473e8b0b6cb74af345d2ecbc02db0285a97e8f3c"
+        },
+        {
+            "Path": "05_Results/05_Sensitivity_Analysis/Table_55_Four_Way_Robustness_Evaluation.csv",
+            "Category": "Research table",
+            "Size_bytes": 111465,
+            "SHA256": "6327493d5891d9969d94f7502124781ee7ff8b65eb43c457254d032ce228a02d"
+        },
+        {
+            "Path": "05_Results/05_Sensitivity_Analysis/Table_56_Consolidated_Robustness_Comparison.csv",
+            "Category": "Research table",
+            "Size_bytes": 1536,
+            "SHA256": "a4bb9647b219e77f9232422d7a4f47dddda74fc432ed91b3be98c120b09adc2e"
+        },
+        {
+            "Path": "05_Results/01_Statistical_Tables/Table_57_Paired_Bootstrap_Input_Validation.csv",
+            "Category": "Research table",
+            "Size_bytes": 561,
+            "SHA256": "b736f2be4aedbeba45499ddaab28e51eaa604b0ee17d1011f5ea752aa1aeb191"
+        },
+        {
+            "Path": "05_Results/01_Statistical_Tables/Table_58_Block_Bootstrap_Complete_Results.csv",
+            "Category": "Research table",
+            "Size_bytes": 7375,
+            "SHA256": "97428b74a61e64564354d1040ed5a5282da0f91050383b2acd3d4067b1866cfb"
+        },
+        {
+            "Path": "05_Results/01_Statistical_Tables/Table_59_Primary_Bootstrap_Inference.csv",
+            "Category": "Research table",
+            "Size_bytes": 2633,
+            "SHA256": "54bcb46e2f6650ff705fb9eb5c3ff11ebbc25328e2bc5f0eaccbc2bba418ab2a"
+        },
+        {
+            "Path": "05_Results/01_Statistical_Tables/Table_60_Paired_Bootstrap_Contrasts.csv",
+            "Category": "Research table",
+            "Size_bytes": 5283,
+            "SHA256": "d15c720c76cbfc698ccbda7e81848580701b2149c9c3c8b82b25b20c2bcd4c45"
+        },
+        {
+            "Path": "05_Results/02_Data_Quality_Assessment/Table_61_Final_Economic_Accounting_Verification.csv",
+            "Category": "Research table",
+            "Size_bytes": 968,
+            "SHA256": "d82f6726993bd88b8659bc2f15aa9ccbb361fb568d7c233d122444d14ff4a17f"
+        },
+        {
+            "Path": "06_Figures/Figure_12_Matched_Marginal_Economic_Evaluation.png",
+            "Category": "Research figure",
+            "Size_bytes": 1486257,
+            "SHA256": "d63038d599088bc75349aa00b39efb482aae196ac32e3cfd841b5d4c85b0cc4e"
+        },
+        {
+            "Path": "06_Figures/Figure_12_Matched_Marginal_Economic_Evaluation.pdf",
+            "Category": "Research figure",
+            "Size_bytes": 37012,
+            "SHA256": "f1106f433022cea6aa4fdcadceeb82b284275fa780f6343bdb2396f91d3fb37a"
+        },
+        {
+            "Path": "06_Figures/Figure_13_Extreme_Observation_Robustness.png",
+            "Category": "Research figure",
+            "Size_bytes": 1323933,
+            "SHA256": "54571ff3a714112bb7f34fb41802290e1c665580756592668969053dd6fc8493"
+        },
+        {
+            "Path": "06_Figures/Figure_13_Extreme_Observation_Robustness.pdf",
+            "Category": "Research figure",
+            "Size_bytes": 32947,
+            "SHA256": "543bcd1b2101c0bdf31e861a9b6e3698dbfe0c1b010f994ae2a2c9f2532224aa"
+        },
+        {
+            "Path": "06_Figures/Figure_14_Paired_Bootstrap_Uncertainty.png",
+            "Category": "Research figure",
+            "Size_bytes": 1022363,
+            "SHA256": "7e7e2e7503b2f513cdf0a18cfd86c18726f55ac28bfb0207e9bad6ffafb8ce33"
+        },
+        {
+            "Path": "06_Figures/Figure_14_Paired_Bootstrap_Uncertainty.pdf",
+            "Category": "Research figure",
+            "Size_bytes": 36993,
+            "SHA256": "510f674bba7145ef2eed07081884d045d1792acd3c264e337ac1abd27e9bd5ec"
+        },
+        {
+            "Path": "05_Results/04_Optimisation_Results/Hourly_Evaluation_A_Independent_Empirical.csv",
+            "Category": "Computational output",
+            "Size_bytes": 1910206,
+            "SHA256": "d664412d3db9d1ac5d1abf6dc926826729c03bc39edfe3818cf4ad0d3fdb3cd6"
+        },
+        {
+            "Path": "05_Results/04_Optimisation_Results/Hourly_Evaluation_B_Correlated_Gaussian.csv",
+            "Category": "Computational output",
+            "Size_bytes": 1879552,
+            "SHA256": "c95363253ea083d68ba09f3d275cad9044b65c493433052506c84432f9305e7c"
+        },
+        {
+            "Path": "05_Results/04_Optimisation_Results/Hourly_Evaluation_C_Joint_Empirical.csv",
+            "Category": "Computational output",
+            "Size_bytes": 1840372,
+            "SHA256": "1ee7010ccd25dd153da1e812bbe853fc9b1e9cd073b6d1426b50e0fc9482be71"
+        },
+        {
+            "Path": "05_Results/05_Sensitivity_Analysis/Matched_Hourly_Historical_Outcomes.npz",
+            "Category": "Computational output",
+            "Size_bytes": 1981193,
+            "SHA256": "4d47732e7ef49d1dc97443e5ae9c778ad14fce1e9cc7a8d6ff9675d702093aad"
+        },
+        {
+            "Path": "02_Processed_Data/Stochastic_Scenarios/Matched_Marginal_Permutation_Indices.npz",
+            "Category": "Computational output",
+            "Size_bytes": 9198181,
+            "SHA256": "ffa98354cba8bf90cf0949019fac644abc0d293ad66239016d73decbd37dfd5b"
+        },
+        {
+            "Path": "05_Results/05_Sensitivity_Analysis/Paired_Block_Bootstrap_Distributions.npz",
+            "Category": "Computational output",
+            "Size_bytes": 3367365,
+            "SHA256": "ff69ac401183531763bee0f19ba880215781bf6220167c75ef2aa2796d66c820"
+        },
+        {
+            "Path": "02_Processed_Data/Stochastic_Scenarios/Unflagged_Matched_Permutation_Indices.npz",
+            "Category": "Computational output",
+            "Size_bytes": 9238772,
+            "SHA256": "93e857248f620572e32f3997d63e741cf806c45c616f4526cf1be0d51034d787"
+        },
+        {
+            "Path": "05_Results/05_Sensitivity_Analysis/Unflagged_Training_Hourly_Outcomes.npz",
+            "Category": "Computational output",
+            "Size_bytes": 1998205,
+            "SHA256": "adfd0d9258393be0c50153f2f4c65443d44bd16aae402522c6d6c6ada0ee52d7"
+        },
+        {
+            "Path": "05_Results/03_Model_Parameters/Part_05_Evaluation_Parameters.json",
+            "Category": "Research metadata",
+            "Size_bytes": 2001,
+            "SHA256": "a0dcac8c0e7d0b7f7684822d8fe6417438eeb2f7dc51131614bc852492c107de"
+        }
+    ]
+}

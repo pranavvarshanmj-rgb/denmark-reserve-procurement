@@ -1,0 +1,58 @@
+\subsection{From published load to hourly errors}
+The October 2020 release of Open Power System Data supplies actual total load and day-ahead total load forecasts for each zone \citep{opsd}. The release provides a common vintage of the four series. It permits a retrospective evaluation on previously unused dates, although the archived release cannot establish which revisions were visible to an operator in real time. The term historical evaluation refers throughout to this retrospective exercise.
+
+Let $L_{it}$ denote recorded demand and $\widehat L_{it}$ its day-ahead forecast in zone $i$ for the hour beginning at $t$. Define
+\begin{equation}
+ e_{it}=L_{it}-\widehat L_{it},\qquad S_t=e_{1t}+e_{2t}.
+ \label{errors}
+\end{equation}
+Positive errors imply an upward requirement before exchange. The national error $S_t$ measures the net deviation if transfers are unrestricted. With a binding interconnector, a local requirement can coexist with a negative national error. The analysis therefore retains signed regional errors until the dispatch stage.
+
+The common record starts at 01:00 UTC on 1 January 2015 and ends at 23:00 UTC on 31 December 2019. It comprises 43,823 consecutive hours. The initial midnight hour of 2015 is outside the common research file and is left out of all calculations. The archived error series use hundredths of a megawatt. Reconstructing errors from the stored levels produces differences above $10^{-6}$ MW in six DK1 and two DK2 entries, with a maximum absolute discrepancy of 0.0034 MW, within rounding precision. The policy calculations use the stored errors consistently.
+
+The distinction between time standards matters for winter and summer transitions. The data are aligned and split in UTC. Only the assignment to calendar groups uses local Copenhagen time. Two distinct UTC hours that map to the same local hour in autumn remain two distinct observations. An hour skipped in spring requires no imputation. The economic evaluation assigns a duration of one hour to every record, so that an average dispatch of one MW over an observation contributes one MWh of energy.
+
+\tabstart{Sample construction and regional forecast accuracy}{sample}
+\begin{adjustbox}{max width=\columnwidth}\begin{tabular}{lrrrr}
+\toprule
+Period & Hours & Flagged & Retained & Episodes\\\midrule
+Training, 2015--2018 &35,063&28&35,035&20\\
+Evaluation, 2019 &8,760&11&8,749&4\\
+Combined &43,823&39&43,784&24\\\midrule
+Zone & Mean error & MAE & RMSE & Screened RMSE\\\midrule
+DK1 & $-0.82$ &22.47&54.61&33.45\\
+DK2 & $-0.71$ &22.66&35.98&33.90\\\bottomrule
+\end{tabular}\end{adjustbox}
+\tabend{Author's calculations from \citet{opsd}. The lower panel uses the combined period and MW. MAE and RMSE denote mean absolute and root mean squared error. The last column excludes an hour from both zones if either absolute error exceeds 500 MW.}
+
+\subsection{Screening and descriptive evidence}
+An hour is flagged if $\max_i|e_{it}|>500$ MW. This fixed absolute threshold defines a sensitivity exercise. It has no interpretation as a physical bound or as a statistically estimated threshold for data corruption. Removing both entries keeps the historical pairs intact. A run of consecutive flagged UTC hours constitutes one episode. The 39 flagged hours represent 0.089\% of the study record and form 24 episodes lasting between one and four hours. Only one zone crosses the threshold in each flagged hour. Of the 28 training cases, 24 occur in DK1 and four in DK2. All 11 evaluation cases occur in DK1.
+
+Table~\ref{sample} shows how the choice of loss function affects the descriptive comparison. Mean absolute errors differ by less than 0.2 MW, yet the root mean squared error is nearly 19 MW higher in DK1. After screening, the difference in root mean squared errors falls below half a megawatt and changes sign. This is the first indication that the regional contrast in dispersion is concentrated in a small part of the record.
+
+The same observations affect measures of association differently. In training, Pearson correlation rises from 0.139 to 0.236 after screening, although covariance falls from 289.24 to 265.56 MW$^2$. The standard deviation of DK1 errors falls from 55.88 to 32.36 MW, reducing the denominator of the correlation coefficient. Spearman correlation moves only from 0.2582 to 0.2585. A higher linear correlation in the screened data is thus compatible with a smaller covariance and a less dispersed national error. Making an inference about reserve needs directly from the direction of the correlation change would be misleading.
+
+\subsection{Network evidence and the exchange assumption}
+Figure~\ref{grid} locates the zones and the Great Belt link in the geographical network extract. The underlying PyPSA-Eur network is based on OpenStreetMap data \citep{xiong}. The extract contains 56 Danish nodes, 56 domestic alternating-current lines and one domestic direct-current link. Five alternating-current and six direct-current connections cross the national boundary. These counts describe the network representation used for geographical context. Its 2026 vintage precludes treating the map as an inventory of assets available in each historical hour.
+
+\pic{05}{.84}{Danish transmission network and domestic exchange. The map retains international links for orientation. Only exchange between DK1 and DK2 enters the optimisation. Network data from \citet{xiong}, with OpenStreetMap contributors and Natural Earth as credited on the map.}{grid}
+
+The domestic link has a nominal rating of 600 MW in the extract. The model uses a symmetric limit $F$ on incremental exchange. The benchmark of 100 MW represents one sixth of the nominal rating. It is a controlled assumption about the capacity left for balancing. Commercial schedules, outages, losses and competing claims on the link are outside the model. In particular, the map provides no estimate of the historical headroom available after day-ahead trading.
+
+Sensitivity calculations use limits of 0, 25, 50, 100, 150, 300, 450 and 600 MW. The end points correspond to isolated balancing and access to the full nominal rating. At intermediate settings, the exercise asks how the procurement decision changes as another increment of capacity becomes available. It cannot establish a financial return on building the interconnector, which would require investment costs, alternative uses of capacity and the value of exchanges with other countries.
+
+\subsection{Cost calibration}
+Table~\ref{prices} separates the historical inputs from the illustrative prices. The Danish regulator reports different average capacity costs for upward manual frequency restoration reserve in the two zones in 2017 \citep[table 10]{dur}. Applying those averages as linear prices deliberately abstracts from bid curves and the size of actual tenders. The regulator's reference quantities of 282 MW and 623 MW describe procurement for a wider operational purpose. They do not enter as lower bounds on demand-error reserves.
+
+\tabstart{Economic assumptions and units}{prices}
+\begin{adjustbox}{max width=\columnwidth}\begin{tabular}{llrrl}
+\toprule
+Item & Unit &DK1&DK2& Basis\\\midrule
+Capacity $c_i$ & DKK/MW/h&3&51&2017 benchmark\\
+Activation $a$ & DKK/MWh&300&300&Illustrative\\
+Emergency energy $b$ & DKK/MWh&3,000&3,000&Illustrative\\
+Surplus disposal &DKK/MWh&0&0&Free disposal\\\bottomrule
+\end{tabular}\end{adjustbox}
+\tabend{Capacity coefficients from \citet{dur}. All prices are fixed within a run. The emergency coefficient prices residual balancing in the model and has no empirical interpretation as the value of lost load.}
+
+The difference $b-a$ is central to the economic comparison. When the same requirement can be met by a contracted unit or by emergency energy, an extra unit of reserve saves only the difference between their activation costs. Charging the entire emergency price as a benefit of contracting the unit would overstate the value of capacity. Conversely, an unused megawatt incurs the full capacity charge. The resulting trade-off determines which part of the historical distribution is relevant to the first-stage decision.

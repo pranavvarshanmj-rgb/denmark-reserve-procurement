@@ -1,0 +1,6 @@
+Dataset,Rows,Columns,Missing Values,Duplicate Rows
+buses.csv,6863,10,0,0
+converters.csv,67,6,0,0
+lines.csv,9162,16,0,0
+links.csv,39,10,0,0
+transformers.csv,878,7,0,0

@@ -1,0 +1,54 @@
+{
+    "Research_part": "05",
+    "Title": "Out-of-Sample Economic Evaluation of Stochastic Reserve Procurement",
+    "Country": "Denmark",
+    "Bidding_zones": [
+        "DK1",
+        "DK2"
+    ],
+    "Training_period": "2015-2018",
+    "Evaluation_period": "2019",
+    "Training_observations": 35063,
+    "Evaluation_observations": 8760,
+    "Economic_policy_evaluations": 168,
+    "Economic_configurations": 7,
+    "Transfer_capacity_configurations": 8,
+    "Uncertainty_models": 3,
+    "Matched_marginal_permutations": 100,
+    "Matched_permutation_seed": 20261218,
+    "Robustness_configurations": 4,
+    "Bootstrap_method": "Paired circular moving-block bootstrap",
+    "Bootstrap_replications": 10000,
+    "Bootstrap_block_lengths_hours": [
+        24,
+        168,
+        336
+    ],
+    "Primary_block_length_hours": 168,
+    "Confidence_level": 0.95,
+    "Baseline_transfer_capacity_MW": 100,
+    "DK1_reserve_cost_DKK_MW_h": 3,
+    "DK2_reserve_cost_DKK_MW_h": 51,
+    "Activation_cost_DKK_MWh": 300,
+    "Emergency_cost_DKK_MWh": 3000,
+    "Surplus_cost_DKK_MWh": 0,
+    "Research_tables": "33-61",
+    "Research_figures": "12-14",
+    "Policy_hour_accounting_comparisons": 3501800,
+    "Maximum_accounting_residual_DKK": 1.0040821507573128e-09,
+    "Undefined_values": {
+        "Table_41": "Six omitted relative changes for selected statistical moments and correlation.",
+        "Table_44": "Undefined percentage change for zero DK2 reserve procurement."
+    },
+    "Interpretation": "Monetary outcomes are model-based evaluations. Bootstrap inference is conditional on fitted policies and the historical evaluation sample.",
+    "Python_version": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+    "Platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "Package_versions": {
+        "numpy": "2.4.6",
+        "pandas": "2.2.3",
+        "scipy": "1.16.3",
+        "matplotlib": "3.10.0",
+        "seaborn": "0.13.2"
+    },
+    "Created_UTC": "2026-12-18T01:28:26.943921+00:00"
+}

@@ -1,0 +1,80 @@
+\section{Data, institutional setting and GIS representation}\label{data}
+\subsection{Data sources and processing}\label{sources}
+The empirical analysis rests on five open sources, listed in Table~\ref{tab:dsrc} with the links needed to reproduce each step. Hourly actual total load and day-ahead load forecasts for the two Danish bidding zones come from the October 2020 release of the Open Power System Data time-series package \citep{opsd,wiese}, which itself draws on the ENTSO-E Transparency Platform \citep{entsoetp,hirth18}. Settlement consumption, used to cross-check the published load, comes from the Energi Data Service of the Danish transmission system operator \citep{energinet}. The network is taken from the PyPSA-Eur prebuilt extract based on OpenStreetMap \citep{xiong,horsch,brown,osm}, with coastlines from Natural Earth \citep{natearth}, and the reserve cost benchmarks from the report of the Danish Utility Regulator \citep{dur}. All computation was carried out in Python with NumPy \citep{numpy} and SciPy \citep{scipy}, together with pandas, Matplotlib, GeoPandas, Shapely and NetworkX for data handling, mapping and graph analysis.
+
+\begin{table*}[!t]\centering\caption{Data sources, content used and access links.}\label{tab:dsrc}\scriptsize
+\begin{tabular}{p{.14\textwidth}p{.11\textwidth}p{.27\textwidth}p{.11\textwidth}p{.23\textwidth}}
+\toprule
+Dataset & Provider & Content used & Period or vintage & Access\\\midrule
+Time series package & Open Power System Data & Hourly actual load and day-ahead load forecast, DK1 and DK2 (MW) & 2015--2019; release of 2020-10-06 & \url{https://doi.org/10.25832/time_series/2020-10-06}\\
+Transparency Platform archives & ENTSO-E & Monthly actual-load and day-ahead forecast files, used to trace the 39 flagged hours & 2015--2019 & \url{https://transparency.entsoe.eu/}\\
+Production and consumption settlement & Energinet (Energi Data Service) & Hourly gross electricity consumption by price area (DK1 and DK2), used to cross-check the published load; 87,648 zone-hour records (2 zones $\times$ 43,824 hours) & 2015--2019 & \url{https://www.energidataservice.dk/tso-electricity/productionconsumptionsettlement}\\
+Prebuilt electricity network & PyPSA-Eur (Xiong et al.) & Buses, lines, links, transformers and converters; Danish subset & Version 0.7, 2026 & \url{https://doi.org/10.5281/zenodo.18619025}\\
+Map data & OpenStreetMap contributors; Natural Earth & Underlying network geometry; coastlines for maps & Current at extraction & \url{https://www.openstreetmap.org/copyright}; \url{https://www.naturalearthdata.com/}\\
+Reserve cost benchmark & Forsyningstilsynet & Average capacity cost of upward mFRR by zone, 2017 (Table~10) & 2017 & \url{https://cdn1.gopublic.dk/forsyningstilsynet/Media/638231418701780061/2018_12_21_rapportfin.pdf}\\\bottomrule
+\end{tabular}
+\end{table*}
+
+The supplementary data package that accompanies this paper is organised in six parts. Part~01 acquires the data and documents forecast accuracy and joint exceedances. Part~02 builds the GIS and network model. Part~03 creates the training--evaluation split and the stochastic scenarios. Part~04 contains the optimisation and the economic sensitivity experiments. Part~05 evaluates the fitted policies on 2019. Part~06 contains the robustness and data-quality checks. Together they produce seventy numbered tables, of which the principal ones appear in the text of this paper and the remainder in the appendices.
+
+\input{sections/orig/data_from}
+
+Table~\ref{tab:T05} records the chronological split. Training uses the 35,063 hours of 2015--2018 and evaluation the 8,760 hours of 2019, which gives an 80:20 division of the 43,823-hour record. The calculations further verify that the stored error series can be reconstructed from the stored demand and forecast levels (Appendix Table~\ref{tab:T14}). The largest absolute discrepancy is 0.0034~MW in DK1 and 0.0033~MW in DK2, within the 0.005~MW tolerance, and none of the 43,823 observations in either zone fails.
+
+\input{sections/orig/data_screen}
+
+\subsection{Descriptive evidence on forecast accuracy and dependence}\label{descr}
+Figure~\ref{fig:demand} shows the two demand series and their day-ahead forecasts over the five years. Both zones exhibit pronounced seasonality and a diurnal cycle, and in both the forecast tracks the actual series closely. The sharp spikes in the actual series, most visibly in DK1, are the observations that the screening rule identifies.
+
+\picw{01}{.97}{Actual and day-ahead electricity demand in Denmark, 2015--2019. Panel (a) shows western Denmark (DK1) and panel (b) eastern Denmark (DK2). Source: Open Power System Data \citep{opsd}.}{fig:demand}
+
+Table~\ref{tab:T01} reports regional accuracy. Mean errors are small and negative in both zones ($-0.82$~MW in DK1 and $-0.71$~MW in DK2), so the day-ahead forecast is on average slightly above the realised load. Mean absolute errors are close at 22.47 and 22.66~MW. The 99th percentile of the signed error is 79.05~MW in DK1 and 86.92~MW in DK2, so that in the body of the distribution DK2 is in fact the more dispersed zone. The root mean squared error reverses the ordering (54.61~MW against 35.98~MW), and the extremes of the signed error (a maximum of 4,054.89~MW in DK1 and 2,191.21~MW in DK2) show where the difference comes from. The statistic that is used to summarise accuracy therefore determines which zone appears riskier.
+
+\T{01}
+
+Annual dependence between the two zones is summarised in \tref{02} and Figure~\ref{fig:spatial}. All three measures of association increase over the period, with the Pearson coefficient rising from 0.098 in 2015 to 0.270 in 2019 and the Spearman coefficient from 0.201 to 0.391. The ordering of the rank measures is stable, with Kendall's $\tau$ below Spearman's $\rho$ in every year as is usual for positively dependent data \citep{embr}. Rank correlations exceed the linear coefficient in each year, consistent with dependence that is concentrated in a part of the distribution rather than spread evenly across it.
+
+\T{02}
+\pic{02}{.98}{Annual Pearson, Spearman and Kendall correlations between the DK1 and DK2 demand forecast errors, 2015--2019. Source: author's calculations using Open Power System Data.}{fig:spatial}
+
+The coincidence of large errors is examined in \tref{04} and Figure~\ref{fig:joint}. Each year, the number of hours in which both zones exceed their own 95th percentile is far above the roughly 22 hours implied by independence: the observed counts are 44, 51, 51, 55 and 71 for 2015--2019, ratios of 2.01, 2.31, 2.33, 2.51 and 3.24 to the independent benchmark. Matching hours within the same month and local hour accounts for part of the excess, since the calendar-adjusted ratios fall to between 1.49 and 2.19, but not for all of it.
+
+\T{04}
+\pic{03}{.98}{Simultaneous extreme demand forecast errors in Denmark. Bars compare the expected number of joint exceedances under independence and under calendar-adjusted independence with the observed number in each year.}{fig:joint}
+
+Table~\ref{tab:T03} shows how strongly these measures depend on the flagged observations. Over the full record the Pearson coefficient is 0.158 and rises to 0.259 once the 39 flagged hours are removed, while the rank coefficients barely move (Spearman 0.285 to 0.286, Kendall 0.196 to 0.197). The DK1 root mean squared error falls from 54.61 to 33.45~MW, while that of DK2 falls from 35.98 to 33.90~MW. The seemingly paradoxical rise in linear correlation after screening is an arithmetic consequence of the fall in the DK1 standard deviation, which shrinks the denominator of the coefficient. The same arithmetic holds in the training sample (\tref{10}): covariance falls from 289.24 to 265.56~MW$^2$ while the Pearson coefficient rises from 0.139 to 0.236.
+
+\T{03}
+\T{10}
+
+The distributional shape of the errors is characterised in Appendix Tables~\ref{tab:T06}--\ref{tab:T09} and Figure~\ref{fig:dist}. In the full training sample the DK1 errors have a skewness of 31.3 and an excess kurtosis of 2,185, and the DK2 errors a skewness of 5.0 and an excess kurtosis of 363, so that both are far from Gaussian. After screening, the corresponding DK1 figures are $-0.89$ and 28.4. The 99.9th percentile of the DK1 error falls from 243.3 to 176.5~MW, whereas the 99th percentile hardly changes (75.2 to 73.9~MW). The tail beyond the 99.9th percentile, which governs the benchmark reserve decision (Section~\ref{quantile}), is therefore the part of the distribution that is most sensitive to the flagged hours.
+
+\picw{06}{.9}{Distributional characteristics of Danish demand forecast errors. Panels (a) and (b) compare the empirical and fitted Gaussian densities; panels (c) and (d) show normal Q--Q plots for DK1 and DK2.}{fig:dist}
+
+\subsection{GIS representation of the Danish transmission network}\label{gis}
+The geographical component of the study uses the PyPSA-Eur network extract. PyPSA-Eur is an open optimisation model of the European transmission system \citep{horsch} built on the PyPSA framework \citep{brown}, and the prebuilt network of \citet{xiong} derives its topology from OpenStreetMap \citep{osm}. The pan-European extract contains 6,863 buses, 9,162 alternating-current lines, 39 direct-current links, 878 transformers and 67 converters (Table~\ref{tab:G02}), with no missing values or duplicate rows, and every connection starts and ends at a known node (Table~\ref{tab:G03}). The Danish subset was obtained by filtering buses by country and retaining connections with one or both ends in Denmark. The geometries were parsed from the well-known-text field, and distances, voltage levels and ratings were summarised by voltage class.
+
+\G{G02}
+\G{G03}
+
+The resulting Danish network (Table~\ref{tab:G01} and Figure~\ref{fig:gis1}) has 56 nodes, of which 39 are in the west (DK1, including the offshore Anholt connection) and 17 in the east (DK2) under a simple geographical assignment, 56 domestic alternating-current lines, one domestic direct-current link, five international alternating-current connections and six international direct-current connections. The domestic alternating-current lines have a total route length of 1,699.6~km (1,789.6 circuit-km), of which 1,165.4~km lies in DK1 and 534.2~km in DK2. Forty-eight lines operate at 400~kV with a combined length of 1,373.4~km and eight at 220~kV with a combined length of 326.1~km (Table~\ref{tab:G05}). The mean line length is 30.3~km, the median 21.4~km and the longest line 120.0~km (Figure~\ref{fig:gis2}).
+
+\G{G01}
+\G{G05}
+\picw{G1}{.92}{GIS analysis of the Danish transmission network. Panel (a) maps the domestic network with line width proportional to thermal rating and node size proportional to degree; panel (b) summarises route length and mean rating by voltage level. Source: author's processing of the PyPSA-Eur extract \citep{xiong}.}{fig:gis1}
+
+Graph analysis shows that the extract is not a complete model of the physical network. The average node degree is 2.04 and the maximum is six; six nodes have no connection in the extract and the 56 nodes fall into 12 connected components, the largest of which contains 28 nodes. The extract retains only voltages of 220~kV and above, so the regional 132--150~kV network that links many of these nodes is absent, and this is consistent with the fragmentation. The graph analysis therefore supports the use made of the extract: it locates the zones and the link between them, and it is not used to model power flows.
+
+\picw{G2}{.92}{Distributions of line length, thermal rating and node degree in the Danish network extract.}{fig:gis2}
+
+International connections (Table~\ref{tab:G04}) comprise three 400~kV alternating-current lines to Germany and two to Sweden, with combined thermal ratings of 7,150 and 3,575~MVA respectively, and six direct-current links: one each to Germany (600~MW), Great Britain (1,400~MW), the Netherlands (700~MW) and Sweden (680~MW) and two to Norway (1,640~MW in total). The aggregate nominal direct-current capacity is 5,020~MW. These ratings are those of the extract and are shown for orientation. Only the domestic link between DK1 and DK2 enters the optimisation.
+
+\G{G04}
+\input{sections/orig/data_network_b}
+
+\subsection{Institutional setting and cost calibration}\label{cost}
+The Danish transmission system operator procures reserves under the European framework for electricity balancing \citep{eubal,eureg}. The product that the calibration represents, upward manual frequency restoration reserve, is a capacity product with a procurement price paid per megawatt and hour and an activation price paid per megawatt-hour of energy delivered. The regulator's report documents the quantities procured and the average capacity prices in each zone for 2017, which are reproduced in Table~\ref{tab:T17}.
+
+\input{sections/orig/data_cost}
+\T{19}
+Table~\ref{tab:T19} lists the seven economic experiments used in Section~\ref{econ}. The baseline uses the regulatory benchmark prices. Each of the other six experiments changes one element: equalising the zonal capacity prices at 27~DKK/MW/h, halving or doubling the activation price, or lowering or raising the emergency price to 1,000, 6,000 and 10,000~DKK/MWh.

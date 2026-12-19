@@ -1,0 +1,5 @@
+Parameter,DK1,DK2,Unit,Calibration basis
+Reserve capacity procurement,3.0,51.0,DKK/MW/h,Historical 2017 benchmark
+Reserve activation,300.0,300.0,DKK/MWh,Illustrative assumption
+Emergency balancing,3000.0,3000.0,DKK/MWh,Illustrative assumption
+Surplus management,0.0,0.0,DKK/MWh,Modelling simplification

@@ -1,0 +1,21 @@
+\subsection{Sampling uncertainty in historical performance}\label{uncert}
+The weekly bootstrap intervals in Table~\ref{boot} exclude zero for the cost reductions under full training. For screened training the intervals include both savings and cost increases. There is stronger evidence of a change in the cost gap across training specifications than of a positive gap after screening. This distinction follows from the paired design. A severe evaluation hour can move both estimates together and have comparatively little effect on their difference.
+
+\tabstart{Paired weekly block intervals for unrestricted permutation}{boot}
+\begin{adjustbox}{max width=\columnwidth}\begin{tabular}{lrrrr}
+\toprule
+&\multicolumn{2}{c}{Cost, DKK/h}&\multicolumn{2}{c}{Emergency, MWh/1,000 h}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Sample&Estimate&95\% interval&Estimate&95\% interval\\\midrule
+R01&$-48.88$&$[-69.78,-22.18]$&8.64&$[0.90,18.53]$\\
+R02&$-56.28$&$[-72.17,-33.27]$&5.90&$[0.01,13.72]$\\
+R03&11.01&$[-35.23,67.21]$&30.96&$[13.84,51.78]$\\
+R04&3.65&$[-41.68,60.22]$&28.24&$[11.45,49.19]$\\\bottomrule
+\end{tabular}\end{adjustbox}
+\tabend{Author's calculations. Percentile intervals from 10,000 paired circular block draws of length 168 hours, conditional on fitted policies. No calendar-conditioned interval is inferred from these draws.}
+
+On the complete evaluation sample the change from R01 to R03 is 59.90 DKK/h, with a paired 95\% interval of 25.31 to 100.16. On screened evaluation it is 59.93 DKK/h, with an interval of 25.25 to 100.20. By comparison, changing the evaluation sample alone under full training moves the gap by $-7.40$ DKK/h, with an interval of $-22.25$ to 0.04. The estimated difference between the two training contrasts is just 0.036 DKK/h. Its interval spans $-0.067$ to 0.175. These estimates indicate how little the relative influence of the training screen changes across the two evaluation samples.
+
+\picw{14}{.97}{Sensitivity of unrestricted policy comparisons to block length. The displayed ranges quantify variation in evaluation outcomes conditional on the original reserve choices. Source: author's calculations.}{blocks}
+
+The 24- and 336-hour specifications preserve the same qualitative pattern for the cost intervals (Figure~\ref{blocks}). For example, the upper limit for R01 moves from $-22.17$ DKK/h with daily blocks to $-18.87$ with fortnightly blocks. The lower limit for the R02 emergency increment under weekly blocks is close to zero. Inferences about small operational differences should therefore respect the precision available from one year of data.

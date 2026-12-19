@@ -1,0 +1,36 @@
+\section{Robustness, data integrity and influence}\label{robust}
+The comparison of Section~\ref{matched} rests on a single evaluation year, on 28 training hours and 11 evaluation hours that a screening rule flags as unusual, and on assumed prices. This section examines how far each part of the evidence depends on those choices. It reports the verification of the flagged observations against their sources, the influence of individual evaluation and training episodes, the consolidated robustness grid, the paired inference and the sensitivity to economic parameters.
+
+\subsection{Consolidated comparison across the four configurations}\label{consol}
+Table~\ref{tab:T56} gathers the four configurations (R01--R04) for unrestricted permutation. The permuted policy purchases 24.07~MW less (9.1\%) in R01 and R02 and 24.20~MW less (11.4\%) in R03 and R04, in all 100 replications. The cost difference is $-48.88$~DKK/h (R01) and $-56.28$~DKK/h (R02) when the training sample is complete, but $+11.01$ (R03) and $+3.65$~DKK/h (R04) when the training sample is screened. The extra emergency energy per thousand hours is 8.64, 5.90, 30.96 and 28.24~MWh (2.3\%, 3.1\%, 7.6\% and 13.3\%). The permuted policy is cheaper in all 100 replications in R01 and R02 but only 4 in R03 and 40 in R04. Table~\ref{tab:T61} confirms that the accounting identity holds: the procurement saving ($-72.20$ or $-72.59$~DKK/h) plus the net balancing cost (23.32, 15.92, 83.61 and 76.24~DKK/h) reproduces the observed cost difference with a maximum absolute residual of zero (Table~\ref{tab:X01} decomposes the net balancing cost into activation and emergency components and reports the fixed-policy break-even emergency price).
+
+\T{56}
+\T{61}
+
+Calendar-conditioned permutation is summarised alongside the unrestricted case in Table~\ref{tab:T63}, with the 804-evaluation detail in Appendix Table~\ref{tab:T62}. The calendar rule preserves part of the dependence and yields smaller reserve reductions (19.81~MW in R01 against 24.07~MW) and smaller cost differences ($-41.53$ against $-48.88$~DKK/h), but the same sign pattern. The result is therefore not an artefact of the rule used to permute. The full four-way evaluation of 404 policies per rule is Appendix Table~\ref{tab:T55}.
+
+\T{63}
+
+\input{sections/orig/rob_1}
+
+Table~\ref{tab:T65} reports the verification against the monthly ENTSO-E files for the flagged hours. Appendix Table~\ref{tab:T64} lists all 39 flagged observations, Appendix Table~\ref{tab:T66} compares the published load with Energinet settlement consumption for each of them, and Appendix Table~\ref{tab:T57} validates the point estimates that enter the bootstrap.
+
+\T{65}
+
+\input{sections/orig/rob_2}
+
+Table~\ref{tab:T67} ranks the emergency hours of 2019 by the volume of balancing energy under the joint full-training policy. The first (4 November, 07:00 UTC) requires 1,660.19~MWh of emergency energy, equal to 49.8\% of the annual total; the second (23 March, 16:00 UTC) 280.55~MWh (8.4\%), and the third to fifth hours, all on 21 December, 150.81, 143.36 and 121.78~MWh. The cumulative share reaches 58.2\% after two hours, 70.7\% after five and 90.1\% after fifteen. Concentration of this degree is the reason that a bootstrap which resamples weeks, rather than individual hours, is used. The influence of each evaluation episode on the cost contrasts is in Appendix Table~\ref{tab:T68}.
+
+\T{67}
+
+\input{sections/orig/rob_3}
+
+The effect of removing each of the 20 training episodes on the joint reserve decision is Appendix Table~\ref{tab:T69}.
+
+\input{sections/orig/rob_4}
+
+\subsection{Consolidated robustness results}
+Table~\ref{tab:T70} brings together, for the unrestricted and calendar-conditioned rules in each configuration, the reserve, cost and emergency-energy contrasts and the accounting components that sum to the cost contrast. Table~\ref{tab:X01} reports the fixed-policy break-even emergency price $b^*$ from equation~\eqref{price}. Because $b^*$ exceeds the assumed 3,000~DKK/MWh by a wide margin in the full-training comparisons (8,660 and 12,545~DKK/MWh for unrestricted permutation in R01 and R02) but falls below it in R03 and R04 (2,644 and 2,871~DKK/MWh), the sign of the cost comparison is determined by the training treatment rather than by modest changes in the emergency price. The consolidated evidence supports three statements: the direction of the reserve and emergency-energy differences is stable; the sign of the cost difference depends on how the training outliers are treated; and the influence of any single evaluation hour on the cost difference is small even when its contribution to the level of cost is large.
+
+\T{70}
+\G{X01}

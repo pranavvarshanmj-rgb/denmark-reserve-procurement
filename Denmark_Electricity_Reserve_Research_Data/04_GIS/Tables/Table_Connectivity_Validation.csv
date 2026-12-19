@@ -1,0 +1,5 @@
+Infrastructure,Total Connections,Unmatched Start Nodes,Unmatched End Nodes
+Transmission lines,9162,0,0
+DC links,39,0,0
+Transformers,878,0,0
+Converters,67,0,0

@@ -1,0 +1,16 @@
+\subsection{From published load to hourly errors}
+The October 2020 release of Open Power System Data supplies actual total load and day-ahead total load forecasts for each zone \citep{opsd,wiese}. The release provides a common vintage of the four series. It permits a retrospective evaluation on previously unused dates, although the release cannot establish which revisions were visible to an operator in real time. The term historical evaluation refers throughout to this retrospective exercise.
+
+Let $L_{it}$ denote recorded demand and $\widehat L_{it}$ its day-ahead forecast in zone $i$ for the hour beginning at $t$. Define
+\begin{equation}
+ e_{it}=L_{it}-\widehat L_{it},\qquad S_t=e_{1t}+e_{2t}.
+ \label{errors}
+\end{equation}
+Positive errors imply an upward requirement before exchange. The national error $S_t$ measures the net deviation if transfers are unrestricted. With a binding interconnector, a local requirement can coexist with a negative national error. The analysis therefore retains signed regional errors until the dispatch stage.
+
+The common record starts at 01:00 UTC on 1 January 2015 and ends at 23:00 UTC on 31 December 2019. It comprises 43,823 consecutive hours. The initial midnight hour of 2015 is outside the common research file and is left out of all calculations. The error series use hundredths of a megawatt. Reconstructing errors from the stored levels produces differences above $10^{-6}$ MW in six DK1 and two DK2 entries, with a maximum absolute discrepancy of 0.0034 MW, within rounding precision. The policy calculations use the stored errors consistently.
+
+The distinction between time standards matters for winter and summer transitions. The data are aligned and split in UTC. Only the assignment to calendar groups uses local Copenhagen time. Two distinct UTC hours that map to the same local hour in autumn remain two distinct observations. An hour skipped in spring requires no imputation. The economic evaluation assigns a duration of one hour to every record, so that an average dispatch of one MW over an observation contributes one MWh of energy.
+
+\T{05}
+

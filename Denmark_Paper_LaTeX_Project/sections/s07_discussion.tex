@@ -1,0 +1,22 @@
+\section{Discussion}\label{disc}
+\input{sections/orig/disc_1}
+
+\subsection{Implications for security of supply and reserve policy}
+European energy-security debate since 2022 has concentrated on fuels and gas storage \citep{batz}, yet the same agenda requires that transmission operators can absorb short-lived deviations without resorting to scarcity pricing. The results suggest three implications. First, the value of a given volume of interconnection for balancing is front-loaded: the first 100~MW of the 600~MW Great Belt link secure roughly 90\% of the benefit available in the simulations (Table~\ref{tab:T29}). A capacity-allocation rule that reserves a modest and firm share of the cross-zonal capacity for balancing purposes, as foreseen in the electricity balancing guideline \citep{eubal}, would therefore capture most of the gain from sharing reserves between DK1 and DK2 while leaving the remainder for energy trading. Second, the allocation of the reserve between zones depends on relative capacity prices as well as on spatial dependence: with the 2017 prices of 3 and 51~DKK/MW/h \citep{dur}, the optimiser concentrates all contracted capacity in the cheaper western zone once exchange exceeds 100~MW. The resulting residual risk is local. An hour such as 23 March 2019, in which 280.55~MWh of DK2 requirement could not be met by imports, would persist however much was contracted in DK1. Third, evidence from forecast errors cannot by itself justify lower procurement, since the economic consequence is determined by where the marginal contracted unit sits relative to the observed tail.
+
+\input{sections/orig/disc_2}
+
+\subsection{Positioning relative to the literature}
+The finding that preserving the cross-zonal pairing raises the aggregate tail is consistent with the multi-area reserve literature \citep{pap,papo13,wang,cho}, where reserve requirements depend on the joint distribution of area imbalances, and with the scenario-generation literature, in which the joint distribution is an explicit modelling choice \citep{hoyl,dupa}. Its additional element is the separation of the dependence effect from the effect of modelling the margins. Most of the studies cited generate scenarios from a parametric or copula model whose margins change when the dependence structure changes, which makes it impossible to attribute cost differences to dependence alone. The permutation design applied here holds the margins exactly fixed, in the spirit of resampling-based methods for dependent data \citep{efron,kunsch,politis94,lahiri}, and shows that the sign of the cost comparison is governed by tail observations rather than by dependence in the bulk of the distribution. The result relates to the observation that forecast value is determined by the decision it induces and not by statistical accuracy \citep{pin,hongfan,gneit}.
+
+\input{sections/orig/disc_3}
+
+\subsection{Research agenda}\label{agenda}
+The analysis opens a programme of work that extends naturally to a doctoral project. Five directions follow from the limitations above.
+\begin{enumerate}
+\item \emph{Rolling and multi-year evaluation.} Evaluating the joint and permuted policies on each year after 2015 would show whether the position of the fitted quantile relative to the hindsight cost minimum (Figure~\ref{curve}) is stable, and would replace one evaluation year with a distribution of evaluation outcomes.
+\item \emph{Spatially explicit network model.} The GIS extract of Section~\ref{gis} contains 56 nodes and 1,700~km of 220--400~kV lines. Replacing the two-zone exchange limit with a nodal or DC power-flow representation would allow reserve location to be optimised against line ratings, and would use the geographical structure that the present paper only maps.
+\item \emph{Dependence beyond forecast errors.} Joint scenarios of wind, solar, demand and outages, constructed with copula or vine models \citep{sklar,nels}, would allow the emergency price to depend on the system state, replacing the exceedance frequency in equation~\eqref{integral} with a price-weighted tail measure.
+\item \emph{Re-estimation within the resample.} A bootstrap that re-fits the 99.9th-percentile decision in each draw would add the training-sample uncertainty that the present block intervals omit.
+\item \emph{Multiple products and horizons.} Distinguishing automatic and manual reserves, procurement horizons and the bidding-zone configuration of the European balancing platforms \citep{eubal,eureg} would link the framework to the current market design.
+\end{enumerate}

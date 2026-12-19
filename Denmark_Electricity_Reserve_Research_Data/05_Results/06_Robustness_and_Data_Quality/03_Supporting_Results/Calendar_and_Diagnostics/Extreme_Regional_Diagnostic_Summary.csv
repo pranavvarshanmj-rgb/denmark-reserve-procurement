@@ -1,0 +1,4 @@
+Sample,Zone,Flagged_observations,Mean_absolute_error_MW,Mean_absolute_actual_deviation_MW,Mean_absolute_forecast_deviation_MW,Zero_actual_values,Zero_forecast_values
+Evaluation,DK1,11,821.2763636363637,796.5145454545456,71.96272727272725,0,0
+Training,DK1,24,1396.6233333333332,1210.3547916666666,69.94986111111113,0,0
+Training,DK2,4,1063.8375,891.29625,22.824999999999875,0,0

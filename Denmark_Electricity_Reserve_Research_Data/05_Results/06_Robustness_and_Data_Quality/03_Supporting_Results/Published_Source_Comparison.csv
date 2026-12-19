@@ -1,0 +1,5 @@
+Variable,Research_observations,Comparable_observations,Missing_or_invalid,Mismatches,Flagged_mismatches,Flagged_missing,Maximum_absolute_difference_MW,Validation
+DK1_actual_MW,43823,43823,0,0,0,0,0.0,PASS
+DK1_forecast_MW,43823,43823,0,0,0,0,0.0,PASS
+DK2_actual_MW,43823,43823,0,0,0,0,0.0,PASS
+DK2_forecast_MW,43823,43823,0,0,0,0,0.0,PASS

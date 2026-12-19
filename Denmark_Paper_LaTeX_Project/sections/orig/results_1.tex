@@ -1,0 +1,24 @@
+\subsection{RQ1. The upper tail of aggregate demand errors}\label{rq1}
+In 2019 both zones exceeded their respective annual 95th percentiles in 71 hours. Under random matching within the year, the product of the two empirical exceedance rates implies about 22 such hours. The corresponding observed counts in 2015--2018 were 44, 51, 51 and 55. Each year therefore exhibits more joint exceedances than the unconditional matching benchmark. The thresholds vary by year, so the counts describe coincidence within each annual distribution. They do not establish a time trend in the absolute magnitude of shortages.
+
+The matched training experiment gives a direct measure of the contribution of pairing to the distribution of $S$. Since each regional record is unchanged, the mean of the sum is identical across methods by construction. Its variance changes through the covariance term. The upper quantiles need not change in proportion to the standard deviation. Table~\ref{tails} reports the distribution before any limit on interregional exchange is applied.
+
+\tabstart{Aggregate forecast errors under matched regional margins}{tails}
+\begin{adjustbox}{max width=\columnwidth}\begin{tabular}{llrrrrr}
+\toprule
+Training &Pairing& Pearson $r$ & SD & P95 & P99 & P99.9\\\midrule
+Full &Joint &.139&71.37&73.38&124.66&332.64\\
+&Unrestricted &.000&67.19&66.06&114.89&315.77\\
+&Calendar &.021&67.85&66.81&115.13&317.08\\\midrule
+Screened &Joint &.236&52.81&73.08&123.08&261.54\\
+&Unrestricted &.001&47.54&65.79&112.84&234.17\\
+&Calendar &.041&48.49&66.51&113.31&236.69\\\bottomrule
+\end{tabular}\end{adjustbox}
+\tabend{Pearson correlation is between the regional series. Standard deviations and percentiles refer to their sum in MW. Permutation rows average within-replication statistics over 100 rearrangements. Source: author's calculations.}
+
+At the 99th percentile, the full-sample joint error exceeds the unrestricted mean by 9.78 MW. After screening the difference is 10.24 MW. The change at the 99.9th percentile is more sensitive. The joint percentile falls by about 71 MW when the 28 flagged training hours are removed, yet its distance above the unrestricted mean increases from 16.87 to 27.37 MW. The level of the quantile and the contribution of historical pairing thus move in opposite directions.
+
+The separate 500-permutation diagnostic helps assess how much weight to place on the farthest tail. With full training, the central 95\% of the permuted 99th percentiles spans 112.49--116.75 MW, well below 124.66 MW. At the 99.9th percentile the corresponding range is 295.17--335.12 MW and includes the joint value of 332.64 MW. After screening, the latter range is 221.23--245.43 MW, below the joint value of 261.54 MW. These are empirical ranges across rearrangements of the training record. They should not be interpreted as sampling intervals for a future year.
+
+A comparison with the Gaussian model clarifies why the shape of the distribution matters. Its simulated correlation of 0.139 and aggregate standard deviation of 71.36 MW closely match the training moments. Its aggregate 95th percentile is 115.58 MW, considerably higher than the historical 73.38 MW, while its 99.9th percentile is only 218.75 MW. A judgement that this model is conservative at the first threshold would be reversed at the second. RQ2 concerns which of these differences survive the exchange constraint.
+

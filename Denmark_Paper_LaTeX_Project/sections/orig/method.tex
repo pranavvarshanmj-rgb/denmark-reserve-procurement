@@ -1,0 +1,74 @@
+\subsection{First-stage capacity and second-stage dispatch}
+Let $r_i\geq0$ be capacity contracted in zone $i$ and $\pi_s$ the probability of scenario $s$, with $\sum_s\pi_s=1$. Each scenario represents one hour with errors $(x_s,y_s)$ in DK1 and DK2. The capacity vector is common to all scenarios. In monetary units per hour, the programme is
+\begin{equation}
+ \min_{r_1,r_2\geq0}\quad c_1r_1+c_2r_2+\sum_s\pi_s Q(r_1,r_2;x_s,y_s,F).
+ \label{obj}
+\end{equation}
+For an individual scenario, suppress the index $s$. Let $g_i$ denote reserve activation, $u_i$ emergency supply and $v_i$ the residual surplus disposed of locally. A positive flow $f$ runs from DK1 to DK2. With the hourly duration implicit, the recourse problem is
+\begin{align}
+ Q&=\min_{g,u,v,f}\; a(g_1+g_2)+b(u_1+u_2) \label{dispatch}\\
+ g_1+u_1-v_1-f&=x,\qquad g_2+u_2-v_2+f=y,\nonumber\\
+ 0\leq g_i&\leq r_i,\qquad u_i,v_i\geq0,\qquad -F\leq f\leq F.\nonumber
+\end{align}
+Unbounded emergency supply ensures feasibility for every observed pair. Its volume measures the energy that contracted capacity and exchanges cannot cover. It does not identify an outage, an interruption to consumers or an observed emergency purchase. Free disposal reflects the focus on upward balancing. A model with costly downward adjustment could attach value to combinations of negative errors that have little influence here.
+
+The first stage minimises expected cost under the scenario distribution. There is no separate reliability constraint, no ramping between hours and no storage state. In particular, the time order of a set of complete pairs cannot change the optimum. Time enters the analysis through which errors are paired, which dates belong to each sample and how uncertainty in evaluation outcomes is assessed.
+
+\subsection{An exact reduction for two zones}
+Write $[z]_+=\max(0,z)$. The minimum upward supply before distinguishing its source and the minimum residual emergency requirement are respectively
+\begin{align}
+ d(x,y)&=\max\{0,x+y,x-F,y-F\}, \label{d}\\
+ U(r;x,y)&=\max\{0,x+y-r_1-r_2,x-F-r_1,y-F-r_2\}.\label{u}
+\end{align}
+To see the origin of these expressions, fix $f$. Upward requirements are $[x+f]_+$ and $[y-f]_+$. The sum is bounded below by zero, the national deficit and each local deficit after maximum imports. Moving flow towards the deficit until either the surplus or the transfer capacity is exhausted attains the largest of these bounds. Applying the same reasoning after subtracting the contracted quantities gives~\eqref{u}. Appendix~\ref{proof} shows why the two minima can be attained together.
+
+For $b>a>0$, the cheaper source covers $d-U$ and recourse costs $ad+(b-a)U$. This reduction permits historical evaluation without solving a separate linear programme for every policy-hour combination. It also shows why the same physical imbalance can have quite different implications for total cost and for a comparison between policies. The term $ad$ is common to all policies evaluated on a given hour at the same $F$.
+
+The expected objective is convex and piecewise linear in capacity. Each scenario contributes the maximum of four affine terms multiplied by the positive price spread. A supporting plane is obtained by selecting a maximising term for each observation and averaging the resulting gradients with scenario weights. Successive lower approximations can therefore be used for the larger scenario experiments. Across twelve comparisons with the original formulation, the largest absolute objective discrepancy is below $2\times10^{-11}$ DKK per hour. Agreement verifies the numerical reduction on those instances. Its applicability to the matched calculations follows from the algebra.
+
+\subsection{Which quantile determines the reserve decision?}\label{quantile}
+Under the benchmark prices, allocating the entire capacity to DK1 admits a direct optimality check. Consider replacing $\delta$ MW in DK2 by the same quantity in DK1. The system-wide term in~\eqref{u} remains fixed and the DK1 term falls. Only the DK2 term can increase, by at most $\delta$ and only when $y>F$. Moving all capacity to DK1 therefore strictly improves any allocation with positive DK2 capacity whenever
+\begin{equation}
+ c_1+(b-a)\Pr(y>F)<c_2. \label{bound}
+\end{equation}
+At 100 MW the left-hand side equals 22.48 DKK/MW/h in full training and 22.27 in screened training. Both lie below 51. Since permutation preserves every DK2 value, the argument holds for every matched sample. The condition is sufficient and need not hold under other transfer limits or prices.
+
+With $r_1=q$ and $r_2=0$, define $h=[y-F]_+$ and
+\begin{equation}
+ w=d-h=[x+\min(F,\max(-F,y))]_+ .
+ \label{w}
+\end{equation}
+Here $h$ is the part of the DK2 deficit beyond maximum imports. The balance $w$ is the upward requirement that DK1 capacity can cover. Substitution gives $U=h+[w-q]_+$. All terms that vary with $q$ can now be collected in a single expression,
+\begin{equation}
+ \min_{q\geq0}\;c_1q+(b-a)\mathbb{E}[(w-q)_+]. \label{loss}
+\end{equation}
+Between adjacent observed values of $w$, a marginal increase in $q$ reduces the expected residual shortfall at rate $\Pr(w>q)$. At a mass point the left and right derivatives differ. Taking the smallest minimiser gives
+\begin{equation}
+ q^*=\inf\{z\geq0:\Pr(w\leq z)\geq 1-c_1/(b-a)\}.
+ \label{quant}
+\end{equation}
+The critical probability is $899/900$, or approximately 0.998889. For $n$ equally weighted observations the empirical solution is the observation of ascending rank $\lceil899n/900\rceil$. The full sample uses rank 35,025 out of 35,063. Only 38 observations lie strictly above the selected quantity. This calculation explains why rare observations warrant attention even with four years of training data.
+
+The upper quantiles of $S$ used in RQ1 and the quantile of $w$ used in RQ2 answer different questions. An additional 50 MW of shortage in DK2 once $y$ exceeds $F$ increases $S$ by 50 MW but leaves $w$ unchanged. At the opposite extreme, a very large DK2 surplus cannot displace more than $F$ MW of DK1 supply. Clipping the contribution of DK2 on both sides is essential when translating the dependence evidence into reserve purchases.
+
+\subsection{Three simulated distributions and two matched experiments}
+The first experiment generates 100,000 equally weighted scenarios per model. Model A draws independently from the two empirical margins. Model B uses a bivariate Gaussian distribution with the training means and covariance matrix. Model C resamples contemporaneous empirical pairs. The simulation seed is 42. These models answer a practical question about choosing a distribution family. Their empirical marginal samples differ, so the cost difference between A and C alone cannot be assigned entirely to dependence.
+
+The principal experiment uses the historical pairs exactly once as the joint benchmark J. For each replication $m$, DK1 remains in its original order and DK2 is assigned using a permutation $\sigma_m$. The resulting empirical distribution places mass $1/n$ at every $(x_t,y_{\sigma_m(t)})$. Unrestricted permutation U uses all training dates as possible partners. Calendar permutation C$_{\rm cal}$ limits the partners to the same month and local hour across training years. There are 288 non-empty groups with 113--128 observations in the full sample and 112--128 after screening. The calendar rule permits the original match to recur.
+
+For each training sample there is one joint policy and 100 policies per permutation rule. Thus $2(1+100+100)=402$ policies enter the two evaluation samples, yielding 804 evaluations. The design reuses each fitted policy across both evaluation samples. The resulting 7,038,618 policy-hours are computational comparisons sharing the same 2019 record. Treating them as independent observations would greatly understate uncertainty.
+
+An earlier diagnostic uses 500 unrestricted permutations per training sample to assess aggregate percentiles. It does not contribute another 500 policies to the economic comparison. The policy analysis uses the stored index arrays, allowing the precise reassignments to be reproduced without reliance on a particular random number generator implementation.
+
+\subsection{Historical evaluation and paired uncertainty}
+Let $T$ be the set of retained evaluation hours. For method $m$ the cost contrast is
+\begin{equation}
+ \Delta C_m=\frac{1}{|T|}\sum_{t\in T}
+ \left[\frac{1}{100}\sum_{j=1}^{100}C_t(r_{mj})-C_t(r_J)\right],
+ \label{contrast}
+\end{equation}
+where $C_t$ includes the capacity charge. The emergency contrast $\Delta U_m$ uses the same averaging with emergency volume in place of cost. Reported energy differences per thousand hours are $1,000\Delta U_m$. Evaluating each policy before averaging matters because the positive-part function in~\eqref{loss} is convex. Dispatching the mean quantity can understate the mean shortage across replications.
+
+R01 uses all available hours in both stages. R02 screens evaluation alone. R03 screens training alone. R04 screens both. Each comparison uses the joint policy fitted to the corresponding training sample. R03 minus R01 consequently measures a change in a relative performance gap, whereas the cost of switching from one joint policy to the other is a separate comparison.
+
+For unrestricted permutation, the inference uses a paired circular moving-block bootstrap with 10,000 replications. Consecutive observations are resampled in blocks, allowing the end of the series to wrap to its beginning \citep{politis}. Pairing preserves the common shocks facing the policies. The main interval uses 168-hour blocks, with 24 and 336 hours as sensitivity checks. The reported limits are the 2.5th and 97.5th percentiles. The procedure conditions on the training data and fitted policies. It does not re-estimate the tail quantile in each draw. Annual seasonality, limited observations of severe events and the artificial join at the year boundary constrain the interpretation of these intervals. Replication frequencies for calendar permutation have a different meaning and are reported separately.

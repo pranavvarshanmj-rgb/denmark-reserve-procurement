@@ -1,0 +1,3 @@
+Zone,Observations,Maximum discrepancy (MW),Mean discrepancy (MW),Tolerance (MW),Failed observations,Validation
+DK1,43823,0.0033999999999991815,4.56381472000972e-07,0.00500001,0,PASS
+DK2,43823,0.003299999999926584,1.5060591974475622e-07,0.00500001,0,PASS

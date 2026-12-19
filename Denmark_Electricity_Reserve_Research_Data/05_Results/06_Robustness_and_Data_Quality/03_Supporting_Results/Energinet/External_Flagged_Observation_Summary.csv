@@ -1,0 +1,4 @@
+Sample,Zone,Flagged_observations,Mean_absolute_difference_MW,Median_absolute_difference_MW,Maximum_absolute_difference_MW,Above_P95,Above_P99,Settlement_gap_above_500MW
+Evaluation,DK1,11,1007.8830264545454,929.5447750000003,1796.4227729999998,11,11,0
+Training,DK1,24,1335.6384130833333,1030.4200879999999,3674.91,23,23,1
+Training,DK2,4,1085.8842715,795.2845510000002,2277.5188869999997,4,4,0

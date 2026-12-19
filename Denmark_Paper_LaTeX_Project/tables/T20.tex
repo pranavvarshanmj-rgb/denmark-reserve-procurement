@@ -1,0 +1,19 @@
+{\scriptsize\setlength{\tabcolsep}{3.2pt}
+\begin{longtable}{lrrrrrrl}
+\caption{Deterministic benchmark problems used to verify the optimisation model.}\label{tab:T20}\\
+\toprule
+Test & $F$ & DK1 (MW) & DK2 (MW) & Analytical cost & Solver cost & Residual & Check \\\midrule
+\endfirsthead
+\multicolumn{8}{l}{\footnotesize\emph{Table~\thetable{} (continued)}}\\
+\toprule
+Test & $F$ & DK1 (MW) & DK2 (MW) & Analytical cost & Solver cost & Residual & Check \\\midrule
+\endhead
+\bottomrule\endfoot
+\bottomrule\endlastfoot
+Zero forecast errors & 0 & 0 & 0 & 0 & 0 & 0 & PASS \\
+Isolated regions & 0 & 50 & 30 & 25,680 & 25,680 & 0 & PASS \\
+Unrestricted sharing & 100 & 80 & 0 & 24,240 & 24,240 & 0 & PASS \\
+Restricted sharing & 30 & 30 & 50 & 26,640 & 26,640 & 0 & PASS \\
+Offsetting errors & 100 & 0 & 0 & 0 & 0 & 0 & PASS \\
+\end{longtable}
+\vspace{-4pt}\par{\footnotesize Source: author's calculations.}\vspace{8pt}}

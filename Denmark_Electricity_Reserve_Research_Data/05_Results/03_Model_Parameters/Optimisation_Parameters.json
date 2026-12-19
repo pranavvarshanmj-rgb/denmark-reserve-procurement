@@ -1,0 +1,137 @@
+{
+    "research_part": "04",
+    "study_area": "Denmark",
+    "bidding_zones": [
+        "DK1",
+        "DK2"
+    ],
+    "training_period": "2015-2018",
+    "evaluation_period": "2019",
+    "scenario_models": [
+        "A_Independent_Empirical",
+        "B_Correlated_Gaussian",
+        "C_Joint_Empirical"
+    ],
+    "scenarios_per_model": 100000,
+    "decision_interval_hours": 1.0,
+    "currency": "DKK",
+    "nominal_transfer_capacity_MW": 600.0,
+    "baseline_transfer_capacity_MW": 100.0,
+    "transfer_experiments_MW": [
+        0.0,
+        25.0,
+        50.0,
+        100.0,
+        150.0,
+        300.0,
+        450.0,
+        600.0
+    ],
+    "baseline_reserve_cost_DKK_per_MW_h": [
+        3.0,
+        51.0
+    ],
+    "baseline_activation_cost_DKK_per_MWh": [
+        300.0,
+        300.0
+    ],
+    "baseline_emergency_cost_DKK_per_MWh": [
+        3000.0,
+        3000.0
+    ],
+    "baseline_surplus_cost_DKK_per_MWh": [
+        0.0,
+        0.0
+    ],
+    "economic_experiments": [
+        {
+            "Experiment_ID": "E01",
+            "Experiment": "Baseline",
+            "DK1_reserve_cost": 3,
+            "DK2_reserve_cost": 51,
+            "Activation_cost": 300,
+            "Emergency_cost": 3000,
+            "Surplus_cost": 0
+        },
+        {
+            "Experiment_ID": "E02",
+            "Experiment": "Equal procurement costs",
+            "DK1_reserve_cost": 27,
+            "DK2_reserve_cost": 27,
+            "Activation_cost": 300,
+            "Emergency_cost": 3000,
+            "Surplus_cost": 0
+        },
+        {
+            "Experiment_ID": "E03",
+            "Experiment": "Low activation cost",
+            "DK1_reserve_cost": 3,
+            "DK2_reserve_cost": 51,
+            "Activation_cost": 150,
+            "Emergency_cost": 3000,
+            "Surplus_cost": 0
+        },
+        {
+            "Experiment_ID": "E04",
+            "Experiment": "High activation cost",
+            "DK1_reserve_cost": 3,
+            "DK2_reserve_cost": 51,
+            "Activation_cost": 600,
+            "Emergency_cost": 3000,
+            "Surplus_cost": 0
+        },
+        {
+            "Experiment_ID": "E05",
+            "Experiment": "Low emergency penalty",
+            "DK1_reserve_cost": 3,
+            "DK2_reserve_cost": 51,
+            "Activation_cost": 300,
+            "Emergency_cost": 1000,
+            "Surplus_cost": 0
+        },
+        {
+            "Experiment_ID": "E06",
+            "Experiment": "High emergency penalty",
+            "DK1_reserve_cost": 3,
+            "DK2_reserve_cost": 51,
+            "Activation_cost": 300,
+            "Emergency_cost": 6000,
+            "Surplus_cost": 0
+        },
+        {
+            "Experiment_ID": "E07",
+            "Experiment": "Very high emergency penalty",
+            "DK1_reserve_cost": 3,
+            "DK2_reserve_cost": 51,
+            "Activation_cost": 300,
+            "Emergency_cost": 10000,
+            "Surplus_cost": 0
+        }
+    ],
+    "solver": "SciPy HiGHS",
+    "reduced_solution_method": "Convex cutting-plane algorithm",
+    "absolute_tolerance_DKK": 1e-06,
+    "relative_tolerance": 1e-09,
+    "convergence_sample_sizes": [
+        500,
+        1000,
+        2500,
+        5000,
+        10000
+    ],
+    "convergence_seeds": [
+        2026,
+        2027,
+        2028,
+        2029,
+        2030
+    ],
+    "economic_optimisation_experiments": 168,
+    "software_versions": {
+        "Python": "3.13.18",
+        "NumPy": "2.4.6",
+        "Pandas": "2.2.3",
+        "SciPy": "1.16.3",
+        "Matplotlib": "3.10.0"
+    }
+}

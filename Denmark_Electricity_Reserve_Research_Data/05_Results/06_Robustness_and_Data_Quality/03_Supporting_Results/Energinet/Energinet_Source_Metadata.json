@@ -1,0 +1,14 @@
+{
+    "Organisation": "Energinet",
+    "Dataset": "ProductionConsumptionSettlement",
+    "Request_URL": "https://api.energidataservice.dk/dataset/ProductionConsumptionSettlement?start=2015-01-01&end=2020-01-02&columns=HourUTC%2CPriceArea%2CGrossConsumptionMWh&limit=0",
+    "Retrieval_UTC": "2026-12-19T18:22:10.123394+00:00",
+    "SHA256": "6189cc0d7bf62a9566f2f911ba71f87893cf12b7083a314c5dbc1f9c1b8ce86c",
+    "Parameters": {
+        "start": "2015-01-01",
+        "end": "2020-01-02",
+        "columns": "HourUTC,PriceArea,GrossConsumptionMWh",
+        "limit": 0
+    },
+    "Returned_records": 87696
+}

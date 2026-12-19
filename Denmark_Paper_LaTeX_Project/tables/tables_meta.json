@@ -1,0 +1,382 @@
+{
+ "1": {
+  "rows": 2,
+  "app": false,
+  "caption": "Regional forecast accuracy, 2015--2019 (MW)."
+ },
+ "10": {
+  "rows": 2,
+  "app": false,
+  "caption": "Dependence measures for the training sample."
+ },
+ "11": {
+  "rows": 4,
+  "app": false,
+  "caption": "Validation of the three scenario models against the historical training sample."
+ },
+ "12": {
+  "rows": 18,
+  "app": true,
+  "caption": "Estimation discrepancies in the aggregate upper tail relative to the historical training record."
+ },
+ "13": {
+  "rows": 6,
+  "app": false,
+  "caption": "Mean permutation-based tail quantiles relative to the contemporaneous pairing (500 unrestricted permutations)."
+ },
+ "14": {
+  "rows": 2,
+  "app": true,
+  "caption": "Reconstruction of the forecast errors from the stored demand and forecast levels."
+ },
+ "15": {
+  "rows": 3,
+  "app": true,
+  "caption": "Validation of the stored scenario inputs supplied to the optimisation."
+ },
+ "16": {
+  "rows": 8,
+  "app": true,
+  "caption": "Transfer-capacity experiments."
+ },
+ "17": {
+  "rows": 2,
+  "app": false,
+  "caption": "Historical reserve cost benchmarks used for calibration."
+ },
+ "18": {
+  "rows": 4,
+  "app": false,
+  "caption": "Parameters of the economic model."
+ },
+ "19": {
+  "rows": 7,
+  "app": false,
+  "caption": "Design of the economic sensitivity experiments (DKK)."
+ },
+ "2": {
+  "rows": 5,
+  "app": false,
+  "caption": "Annual rank and linear correlations between the DK1 and DK2 forecast errors."
+ },
+ "20": {
+  "rows": 5,
+  "app": true,
+  "caption": "Deterministic benchmark problems used to verify the optimisation model."
+ },
+ "21": {
+  "rows": 2,
+  "app": true,
+  "caption": "Stochastic benchmark problems with known solutions."
+ },
+ "22": {
+  "rows": 3,
+  "app": true,
+  "caption": "Pilot optimisation with 1,000 scenarios per model at 100~MW of exchange."
+ },
+ "23": {
+  "rows": 15,
+  "app": true,
+  "caption": "The five replications of the 10,000-scenario optimisation for each model at 100~MW."
+ },
+ "24": {
+  "rows": 15,
+  "app": true,
+  "caption": "Scenario-count convergence summary over five replications."
+ },
+ "25": {
+  "rows": 12,
+  "app": true,
+  "caption": "Equivalence of the extensive formulation and the reduced (cutting-plane) formulation."
+ },
+ "26": {
+  "rows": 3,
+  "app": false,
+  "caption": "Full-scale optimisation with 100,000 scenarios per model at 100~MW."
+ },
+ "27": {
+  "rows": 24,
+  "app": true,
+  "caption": "Optimal reserves and expected costs under alternative exchange limits."
+ },
+ "28": {
+  "rows": 24,
+  "app": false,
+  "caption": "Economic value of interzonal balancing capacity."
+ },
+ "29": {
+  "rows": 24,
+  "app": false,
+  "caption": "Share of the maximum interconnection benefit captured at each limit."
+ },
+ "3": {
+  "rows": 2,
+  "app": false,
+  "caption": "Dependence and dispersion with and without the 39 flagged hours."
+ },
+ "30": {
+  "rows": 21,
+  "app": true,
+  "caption": "Full sensitivity grid (168 optimisations), reported at $F\\in\\{0,100,600\\}$~MW."
+ },
+ "31": {
+  "rows": 21,
+  "app": true,
+  "caption": "Economic sensitivity at 100~MW of exchange."
+ },
+ "32": {
+  "rows": 7,
+  "app": false,
+  "caption": "Reserve purchases of the independent and Gaussian models relative to the joint empirical model."
+ },
+ "33": {
+  "rows": 4,
+  "app": true,
+  "caption": "Historical evaluation sample (2019) and training comparison."
+ },
+ "34": {
+  "rows": 9,
+  "app": true,
+  "caption": "Agreement between linear-programme dispatch and the closed-form dispatch on sampled evaluation hours."
+ },
+ "35": {
+  "rows": 19,
+  "app": true,
+  "caption": "Baseline historical evaluation of the three simulated policies on all 8,760 hours of 2019."
+ },
+ "36": {
+  "rows": 3,
+  "app": false,
+  "caption": "Historical economic differences relative to the joint empirical policy."
+ },
+ "37": {
+  "rows": 21,
+  "app": true,
+  "caption": "Comprehensive historical evaluation of the 21 policies fitted at 100~MW of exchange."
+ },
+ "38": {
+  "rows": 7,
+  "app": true,
+  "caption": "Mean economic regret (\\%) of each model within each economic experiment, averaged over exchange limits."
+ },
+ "39": {
+  "rows": 3,
+  "app": false,
+  "caption": "Economic regret across the 56 evaluation configurations."
+ },
+ "4": {
+  "rows": 5,
+  "app": false,
+  "caption": "Joint exceedances of the annual 95th percentiles in both zones."
+ },
+ "40": {
+  "rows": 20,
+  "app": true,
+  "caption": "Diagnostics of the 100 matched permutations of the training sample (summary across replications)."
+ },
+ "41": {
+  "rows": 11,
+  "app": false,
+  "caption": "Joint empirical statistics against the mean of 100 unrestricted permutations."
+ },
+ "42": {
+  "rows": 16,
+  "app": true,
+  "caption": "Verification of the reduced solver on the matched scenario sets."
+ },
+ "43": {
+  "rows": 20,
+  "app": true,
+  "caption": "Optimal reserves under the joint benchmark and 100 unrestricted permutations (summary across replications)."
+ },
+ "44": {
+  "rows": 8,
+  "app": false,
+  "caption": "Optimisation summary: joint benchmark against unrestricted permutation."
+ },
+ "45": {
+  "rows": 12,
+  "app": true,
+  "caption": "Historical evaluation of the joint benchmark and the permuted policies on 2019 (summary across replications)."
+ },
+ "46": {
+  "rows": 9,
+  "app": true,
+  "caption": "Annual economic differences between each permuted policy and the joint benchmark (summary across 100 replications)."
+ },
+ "47": {
+  "rows": 14,
+  "app": false,
+  "caption": "Matched economic summary: joint benchmark against permuted policies."
+ },
+ "48": {
+  "rows": 13,
+  "app": false,
+  "caption": "Ranking frequencies across the 100 unrestricted replications."
+ },
+ "49": {
+  "rows": 6,
+  "app": true,
+  "caption": "Contribution of the flagged evaluation hours to cost and emergency energy (permuted policies)."
+ },
+ "5": {
+  "rows": 3,
+  "app": false,
+  "caption": "Chronological training--evaluation split."
+ },
+ "50": {
+  "rows": 13,
+  "app": true,
+  "caption": "Extreme-observation contribution: joint benchmark against permuted policies."
+ },
+ "51": {
+  "rows": 11,
+  "app": true,
+  "caption": "The eleven flagged evaluation hours: forecast errors and policy costs."
+ },
+ "52": {
+  "rows": 7,
+  "app": true,
+  "caption": "Diagnostics of the 100 matched permutations of the screened training sample."
+ },
+ "53": {
+  "rows": 7,
+  "app": true,
+  "caption": "Optimal reserves for 100 unrestricted permutations of the screened training sample."
+ },
+ "54": {
+  "rows": 8,
+  "app": true,
+  "caption": "Training-sample robustness: full against screened training."
+ },
+ "55": {
+  "rows": 24,
+  "app": true,
+  "caption": "Four-way robustness evaluation: summary of 404 policy evaluations by configuration and pairing."
+ },
+ "56": {
+  "rows": 4,
+  "app": false,
+  "caption": "Consolidated robustness comparison for unrestricted permutation (100 replications per configuration)."
+ },
+ "57": {
+  "rows": 4,
+  "app": true,
+  "caption": "Point estimates entering the paired bootstrap."
+ },
+ "58": {
+  "rows": 48,
+  "app": true,
+  "caption": "Block-bootstrap results for block lengths of 24, 168 and 336 hours (10,000 circular paired blocks)."
+ },
+ "59": {
+  "rows": 16,
+  "app": true,
+  "caption": "Primary paired circular block-bootstrap inference (168-hour blocks, 10,000 replications)."
+ },
+ "6": {
+  "rows": 4,
+  "app": true,
+  "caption": "Distribution of the training errors by zone (MW)."
+ },
+ "60": {
+  "rows": 30,
+  "app": true,
+  "caption": "Paired bootstrap contrasts between configurations."
+ },
+ "61": {
+  "rows": 4,
+  "app": false,
+  "caption": "Accounting verification of the cost decomposition."
+ },
+ "62": {
+  "rows": 36,
+  "app": true,
+  "caption": "Calendar-conditioned and unrestricted experiments: summary of 804 policy evaluations."
+ },
+ "63": {
+  "rows": 12,
+  "app": false,
+  "caption": "Summary of calendar-conditioned and unrestricted permutation across the four configurations."
+ },
+ "64": {
+  "rows": 39,
+  "app": true,
+  "caption": "Inventory of the 39 flagged observations."
+ },
+ "65": {
+  "rows": 4,
+  "app": false,
+  "caption": "Verification of the flagged hours against the monthly ENTSO-E source files."
+ },
+ "66": {
+  "rows": 39,
+  "app": true,
+  "caption": "Published load against Energinet settlement consumption for the flagged observations."
+ },
+ "67": {
+  "rows": 15,
+  "app": false,
+  "caption": "Concentration of emergency balancing energy in the evaluation year."
+ },
+ "68": {
+  "rows": 24,
+  "app": true,
+  "caption": "Influence of each evaluation episode on the unrestricted and calendar cost contrasts."
+ },
+ "69": {
+  "rows": 22,
+  "app": true,
+  "caption": "Influence of each training episode on the joint reserve decision."
+ },
+ "7": {
+  "rows": 2,
+  "app": true,
+  "caption": "Effect of excluding flagged hours on dispersion in each zone."
+ },
+ "70": {
+  "rows": 8,
+  "app": false,
+  "caption": "Consolidated robustness results."
+ },
+ "8": {
+  "rows": 2,
+  "app": true,
+  "caption": "Training covariance matrix (MW$^2$)."
+ },
+ "9": {
+  "rows": 2,
+  "app": true,
+  "caption": "Training correlation matrix."
+ },
+ "G01": {
+  "rows": 9,
+  "app": false,
+  "caption": "Parameters of the geographical network extract for Denmark."
+ },
+ "G02": {
+  "rows": 5,
+  "app": false,
+  "caption": "Quality summary of the pan-European network extract before filtering to Denmark."
+ },
+ "G03": {
+  "rows": 4,
+  "app": false,
+  "caption": "Topological validation: every connection starts and ends at a known node."
+ },
+ "G04": {
+  "rows": 7,
+  "app": false,
+  "caption": "International connections of the Danish network by partner country and technology."
+ },
+ "G05": {
+  "rows": 4,
+  "app": false,
+  "caption": "Domestic network by voltage level."
+ },
+ "X01": {
+  "rows": 8,
+  "app": false,
+  "caption": "Cost components of the matched contrasts and fixed-policy break-even emergency prices."
+ }
+}

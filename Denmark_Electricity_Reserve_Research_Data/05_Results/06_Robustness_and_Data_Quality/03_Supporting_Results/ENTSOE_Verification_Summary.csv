@@ -1,0 +1,5 @@
+Variable,Zone,Comparisons,Matches,Discrepancies,Missing_or_invalid,Zero_source_values,Maximum_difference_MW,Agreement_pct
+Actual,DK1,39,37,2,0,2,1714.11,94.87179487179488
+Actual,DK2,39,39,0,0,0,0.0,100.0
+Forecast,DK1,39,39,0,0,0,0.0,100.0
+Forecast,DK2,39,39,0,0,0,0.0,100.0

@@ -1,0 +1,11 @@
+{
+  "input_sha256": "53ad91bb1a019a7e8a3014c7e85339744a7482b24171258da610a3bacca57c68",
+  "numpy": "2.4.6",
+  "pandas": "2.2.3",
+  "timezone": "Europe/Copenhagen",
+  "seeds": [
+    20261218,
+    20261220
+  ],
+  "transfer_MW": 100
+}

@@ -1,0 +1,10 @@
+Parameter,Value,Unit
+Number of bidding zones,2.0,zones
+Danish network nodes,56.0,nodes
+Domestic AC transmission lines,56.0,lines
+Domestic DC transmission links,1.0,links
+International AC connections,5.0,connections
+International DC connections,6.0,connections
+Great Belt nominal capacity,600.0,MW
+Great Belt voltage,400.0,kV
+Great Belt dataset length,55.861,km

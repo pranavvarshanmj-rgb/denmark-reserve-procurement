@@ -1,0 +1,14 @@
+\begin{table*}[!t]
+\caption{Consolidated robustness comparison for unrestricted permutation (100 replications per configuration).}\label{tab:T56}
+\centering\scriptsize
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{lllrrrrrrrrr}\toprule
+Config. & Train & Eval. & Hours & Joint (MW) & Perm. (MW) & $\Delta q$ & $\Delta C$ (DKK/h) & $\Delta C$ (\%) & $\Delta U$ (MWh/kh) & $\Delta U$ (\%) & Cheaper (\%) \\\midrule
+R01 & Full & Full & 8,760 & 264.90 & 240.83 & $-$24.07 & $-$48.88 & $-$0.634 & 8.64 & 2.27 & 100 \\
+R02 & Full & Unflagged & 8,749 & 264.90 & 240.83 & $-$24.07 & $-$56.28 & $-$0.788 & 5.90 & 3.08 & 100 \\
+R03 & Unflagged & Full & 8,760 & 212.41 & 188.21 & $-$24.20 & 11.01 & 0.144 & 30.96 & 7.60 & 4 \\
+R04 & Unflagged & Unflagged & 8,749 & 212.41 & 188.21 & $-$24.20 & 3.65 & 0.052 & 28.24 & 13.30 & 40 \\
+\bottomrule\end{tabular}
+\end{adjustbox}
+\par\smallskip{\footnotesize Source: author's calculations.}
+\end{table*}
