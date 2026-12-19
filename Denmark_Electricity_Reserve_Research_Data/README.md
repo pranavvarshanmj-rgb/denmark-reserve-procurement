@@ -17,8 +17,7 @@ This package holds the data, notebooks, GIS files, result tables and figures beh
 | `05_Results/` | Numbered result tables (`Table_NN_*.csv`) in `01_Statistical_Tables`, plus data-quality, model-parameter, optimisation, sensitivity and robustness outputs. `06_Robustness_and_Data_Quality/` includes `Research_Part_06_Raw_Source_Archive.zip` with the original monthly ENTSO-E CSV files (kept zipped because of their size). |
 | `06_Figures/` | Figures 01-17 (PDF and PNG) and the two interactive HTML grid maps. |
 | `07_Literature/` | Forsyningstilsynet (2018) report on reserve procurement in Denmark, used as a cost reference. |
-| `08_Manuscript/` | Abstract and reference drafts. |
-| `10_Documentation/` | Archive manifests, original checksums and the log of removed duplicate files. |
+| `08_Documentation/` | Archive manifests, original checksums and the log of removed duplicate files. |
 
 ## Reproducing the results
 
