@@ -26,7 +26,7 @@
  },
  "14": {
   "rows": 2,
-  "app": true,
+  "app": false,
   "caption": "Reconstruction of the forecast errors from the stored demand and forecast levels."
  },
  "15": {
@@ -341,12 +341,12 @@
  },
  "8": {
   "rows": 2,
-  "app": true,
+  "app": false,
   "caption": "Training covariance matrix (MW$^2$)."
  },
  "9": {
   "rows": 2,
-  "app": true,
+  "app": false,
   "caption": "Training correlation matrix."
  },
  "G01": {
@@ -373,6 +373,11 @@
   "rows": 4,
   "app": false,
   "caption": "Domestic network by voltage level."
+ },
+ "ROT": {
+  "rows": 12,
+  "app": false,
+  "caption": "Rolling-origin evaluation: policies fitted on all earlier years and evaluated on the next year ($F=100$~MW; permutations unrestricted)."
  },
  "X01": {
   "rows": 8,

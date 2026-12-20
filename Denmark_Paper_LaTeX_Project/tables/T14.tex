@@ -1,16 +1,12 @@
-{\scriptsize\setlength{\tabcolsep}{3.2pt}
-\begin{longtable}{lrrrrrl}
-\caption{Reconstruction of the forecast errors from the stored demand and forecast levels.}\label{tab:T14}\\
-\toprule
+\begin{table}[H]
+\caption{Reconstruction of the forecast errors from the stored demand and forecast levels.}\label{tab:T14}
+\centering\scriptsize
+\begin{adjustbox}{max width=\columnwidth}
+\begin{tabular}{lrrrrrl}\toprule
 Zone & Hours & Max. diff. (MW) & Mean diff. & Tol. (MW) & Failed & Check \\\midrule
-\endfirsthead
-\multicolumn{7}{l}{\footnotesize\emph{Table~\thetable{} (continued)}}\\
-\toprule
-Zone & Hours & Max. diff. (MW) & Mean diff. & Tol. (MW) & Failed & Check \\\midrule
-\endhead
-\bottomrule\endfoot
-\bottomrule\endlastfoot
 DK1 & 43,823 & 0.0034 & 4.6e-7 & 0.0050 & 0 & PASS \\
 DK2 & 43,823 & 0.0033 & 1.5e-7 & 0.0050 & 0 & PASS \\
-\end{longtable}
-\vspace{-4pt}\par{\footnotesize Source: author's calculations.}\vspace{8pt}}
+\bottomrule\end{tabular}
+\end{adjustbox}
+\par\smallskip{\footnotesize Source: author's calculations.}
+\end{table}

@@ -1,0 +1,9 @@
+\section{Data description and input validation}\label{appdata}
+This appendix documents the training sample from which the scenario distributions are built. Table~\ref{tab:T06} gives the distribution of the forecast errors in the training sample with and without the 28 flagged training hours. DK1 errors range from $-1{,}405.15$ to 4,054.89~MW in the full sample and from $-497.97$ to 440.67~MW after screening, and the standard deviation falls from 55.88 to 32.36~MW. DK2 errors are much less affected (standard deviation 37.32 to 34.80~MW). The excess kurtosis of 2,185 for DK1 and 363 for DK2 in the full sample falls to 28.4 and 9.9. Table~\ref{tab:T07} translates this into variance reductions of 66.5\% for DK1 and 13.1\% for DK2, with almost no change in the 99th percentile (75.19 to 73.93~MW for DK1; 88.81 to 88.52~MW for DK2).
+
+The covariance and correlation matrices of the full training sample are in Tables~\ref{tab:T08} and~\ref{tab:T09}: the covariance between zones is 289.24~MW$^2$ with variances of 3,122.55 and 1,392.92~MW$^2$, which gives a correlation of 0.139. Table~\ref{tab:T14} verifies that the stored error series equal the stored actual load minus the day-ahead forecast for all 43,823 observations in both zones, with no failures, and Table~\ref{tab:T15} verifies the three 100,000-scenario inputs: no missing values, probabilities that sum to one and simulated means and correlations consistent with those in Table~\ref{tab:T11}.
+
+\T{08}
+\T{09}
+\T{14}
+

@@ -32,6 +32,7 @@ def esc(s):
         s = s.replace(a, b)
     return s
 
+WARN=[]; CUR=[None]
 def num(x, code):
     if pd.isna(x): return '--'
     neg = x < 0
@@ -40,6 +41,7 @@ def num(x, code):
     elif code.startswith('f'): t = f'{ax:,.{int(code[1:])}f}'
     elif code == 'e': t = f'{ax:.1e}'.replace('e-0','e-').replace('e+0','e+')
     else: t = str(ax)
+    if ax != 0 and t.replace('.','').replace(',','').strip('0') == '': WARN.append((CUR[0], round(float(x),6), code))
     if t in ('0','0.0','0.00','0.000','0.0000') : neg = False
     return ('$-$' if neg else '') + t
 
@@ -217,7 +219,7 @@ add(47,'Table_47_*.csv','Matched economic summary: joint benchmark against permu
     cols=[('Metric','Metric'),('Joint_empirical','Joint'),('Permuted_mean','Perm. mean'),('Permuted_SD','Perm. SD'),('Permuted_P025','P2.5'),('Permuted_P975','P97.5'),('Difference','Diff.'),('Difference_pct','Diff. (\\%)','f2')],size='scriptsize',star=True)
 add(48,'Table_48_*.csv','Ranking frequencies across the 100 unrestricted replications.',
     cols=[('Outcome','Outcome'),('Replications','Replications','i'),('Total_replications','Total','i'),('Frequency_pct','Frequency (\\%)','f1')],size='scriptsize')
-def s49(d): return summ(d.copy(), None, ['Flagged_observation_share_pct','Flagged_cost_share_pct','Flagged_emergency_share_pct','Flagged_emergency_hours','Mean_flagged_hourly_cost_DKK','Mean_unflagged_hourly_cost_DKK'],
+def s49(d): return summ(d[d.Specification=='Permuted_empirical'].copy(), None, ['Flagged_observation_share_pct','Flagged_cost_share_pct','Flagged_emergency_share_pct','Flagged_emergency_hours','Mean_flagged_hourly_cost_DKK','Mean_unflagged_hourly_cost_DKK'],
     {'Flagged_observation_share_pct':'Flagged share of hours (\\%)','Flagged_cost_share_pct':'Flagged share of cost (\\%)','Flagged_emergency_share_pct':'Flagged share of emergency (\\%)','Flagged_emergency_hours':'Flagged emergency hours','Mean_flagged_hourly_cost_DKK':'Mean flagged cost (DKK/h)','Mean_unflagged_hourly_cost_DKK':'Mean unflagged cost (DKK/h)'})
 add(49,'Table_49_*.csv','Contribution of the flagged evaluation hours to cost and emergency energy (permuted policies).',prep=s49,
     cols=[('Metric','Measure'),('Mean','Mean'),('SD','SD'),('Min','Min.'),('P025','P2.5'),('P975','P97.5'),('Max','Max.')],size='scriptsize',app=True)
@@ -225,10 +227,10 @@ add(50,'Table_50_*.csv','Extreme-observation contribution: joint benchmark again
     cols=[('Metric','Metric'),('Joint_empirical','Joint'),('Permuted_mean','Perm. mean'),('Permuted_SD','Perm. SD')],size='scriptsize',app=True)
 add(51,'Table_51_*.csv','The eleven flagged evaluation hours: forecast errors and policy costs.',
     cols=[('utc_timestamp','UTC hour','t'),('DK1_error_MW','DK1 err.'),('DK2_error_MW','DK2 err.'),('Aggregate_error_MW','Agg. err.'),('Joint_cost_DKK','Joint cost'),('Permuted_mean_cost_DKK','Perm. cost'),('Cost_difference_DKK','$\\Delta$ cost'),('Joint_emergency_MWh','Joint emerg.'),('Permuted_mean_emergency_MWh','Perm. emerg.'),('Emergency_difference_MWh','$\\Delta$ emerg.')],size='scriptsize',star=True)
-def s52(d): return summ(d.copy(), None, ['Pearson_correlation','DK1_SD_MW','DK2_SD_MW','Aggregate_SD_MW','Aggregate_P95_MW','Aggregate_P99_MW','Aggregate_P999_MW'],LAB)
+def s52(d): return summ(d[d.Specification=='Permuted_empirical'].copy(), None, ['Pearson_correlation','DK1_SD_MW','DK2_SD_MW','Aggregate_SD_MW','Aggregate_P95_MW','Aggregate_P99_MW','Aggregate_P999_MW'],LAB)
 add(52,'Table_52_*.csv','Diagnostics of the 100 matched permutations of the screened training sample.',prep=s52,
     cols=[('Metric','Statistic'),('Mean','Mean'),('SD','SD'),('Min','Min.'),('P025','P2.5'),('P975','P97.5'),('Max','Max.')],size='scriptsize',app=True)
-def s53(d): return summ(d.copy(), None, ['Pearson_correlation','DK1_reserve_MW','DK2_reserve_MW','Total_reserve_MW','Expected_cost_DKK','Expected_emergency_MWh','Emergency_probability_pct'],
+def s53(d): return summ(d[d.Specification=='Permuted_empirical'].copy(), None, ['Pearson_correlation','DK1_reserve_MW','DK2_reserve_MW','Total_reserve_MW','Expected_cost_DKK','Expected_emergency_MWh','Emergency_probability_pct'],
     {'Pearson_correlation':'Pearson $r$','DK1_reserve_MW':'DK1 reserve (MW)','DK2_reserve_MW':'DK2 reserve (MW)','Total_reserve_MW':'Total reserve (MW)','Expected_cost_DKK':'Expected cost (DKK/h)','Expected_emergency_MWh':'Emergency (MWh/h)','Emergency_probability_pct':'Emerg. prob. (\\%)'})
 add(53,'Table_53_*.csv','Optimal reserves for 100 unrestricted permutations of the screened training sample.',prep=s53,
     cols=[('Metric','Statistic'),('Mean','Mean'),('SD','SD'),('Min','Min.'),('P025','P2.5'),('P975','P97.5'),('Max','Max.')],size='scriptsize',app=True)
@@ -290,9 +292,22 @@ def fmtcell(v, code, header):
     if code == 'y': return str(int(v))
     if code == 'd': return str(v)[:10]
     if code == 't': return str(v).replace('+00:00','').replace('T',' ')[:16]
-    if isinstance(v, str): return esc(pretty(v))
+    if isinstance(v, str): return v if ('\\' in v or '$' in v) else esc(pretty(v))
     if isinstance(v, (bool, np.bool_)): return 'Yes' if v else 'No'
     return num(v, code)
+
+
+ROWADAPT = {35,40,41,43,44,46,47,49,50,52,53}
+def rowcode(vals):
+    v = [abs(float(x)) for x in vals if not pd.isna(x)]
+    m = max(v) if v else 0
+    if v and all(abs(x-round(x))<1e-9 for x in v) and m < 1e15: return 'i'
+    if m < 1e-8: return 'f2'
+    if m >= 1e4: return 'i'
+    if m >= 10: return 'f1'
+    if m >= 1: return 'f2'
+    if m >= 0.1: return 'f3'
+    return 'f4'
 
 def render(n, sp):
     srcpath = sp['src'] if sp['src'].startswith('/') else ST + sp['src']
@@ -311,7 +326,11 @@ def render(n, sp):
         isnum = code not in ('s','d','t') and pd.api.types.is_numeric_dtype(s) and not pd.api.types.is_bool_dtype(s)
         if code == 'y': isnum = True
         for i, v in enumerate(s.tolist()):
-            body[i].append(fmtcell(v, code, head))
+            cc = code
+            if n in ROWADAPT and isnum and code not in ('y','d','t'):
+                numcols = [c2[0] for c2 in cols if pd.api.types.is_numeric_dtype(df[c2[0]]) and not pd.api.types.is_bool_dtype(df[c2[0]])]
+                cc = rowcode([df[c2].iloc[i] for c2 in numcols])
+            body[i].append(fmtcell(v, cc, head))
         heads.append(head if '$' in head or '\\' in head else esc(head)); aligns.append('r' if isnum else 'l')
     tab = 'tabular'
     spec = ''.join(aligns)
@@ -340,6 +359,7 @@ def render(n, sp):
         return '\n'.join(L) + '\n', len(df)
     wide = bool(sp['star'])
     env, place = ('table*' if wide else 'table'), '[!t]'
+    if n in (8,9,14): place = '[H]'
     L.append(f'\\begin{{{env}}}{place}')
     lab = f'T{n:02d}' if isinstance(n, int) else n
     L.append(f'\\caption{{{sp["cap"]}}}\\label{{tab:{lab}}}')
@@ -368,7 +388,7 @@ SPEC[40]['rowsep']=0; SPEC[43]['rowsep']=0; SPEC[45]['rowsep']=0; SPEC[55]['rows
 SPEC[12]['rowsep']=0; SPEC[27]['rowsep']=0; SPEC[28]['rowsep']=0; SPEC[29]['rowsep']=0; SPEC[24]['rowsep']=0; SPEC[30]['rowsep']=0; SPEC[31]['rowsep']=0; SPEC[37]['rowsep']=0; SPEC[63]['rowsep']=0; SPEC[68]['rowsep']=0
 SPEC[27]['rowsep']=0
 
-BODY = {1,2,3,4,5,10,11,13,17,18,19,26,28,29,32,36,39,41,44,47,48,56,61,63,65,67,70}
+BODY = {8,9,14,1,2,3,4,5,10,11,13,17,18,19,26,28,29,32,36,39,41,44,47,48,56,61,63,65,67,70}
 for _n in SPEC: SPEC[_n]['app'] = _n not in BODY
 
 # ---------------- GIS and derived tables ----------------
@@ -388,6 +408,16 @@ def pv(d):
     tot = dict(voltage='All', Nodes=out.Nodes.sum(), Lines=out.Lines.sum(), km=out.km.sum(), mean_km=np.nan, snom_mean=np.nan, r=np.nan, x=np.nan)
     return pd.concat([out, pd.DataFrame([tot])], ignore_index=True)
 addg('G05', DER+'/gis_voltage_summary.csv', 'Domestic network by voltage level.', [('voltage','Voltage (kV)','s'),('Nodes','Nodes','i'),('Lines','AC lines','i'),('km','Route length (km)'),('mean_km','Mean length (km)'),('snom_mean','Mean rating (MVA)'),('r','Mean $r$ ($\\Omega$)'),('x','Mean $x$ ($\\Omega$)')], prep=pv, note='Nodes at 300--525~kV are converter stations of direct-current links. $r$ and $x$ are series resistance and reactance per line. Source: author\'s GIS processing of the extract.')
+
+def prot(d):
+    d = d.copy()
+    f = lambda v: num(v, 'f1')
+    d['rng'] = [f"{f(l)} to {f(h)}" for l, h in zip(d.dC_lo, d.dC_hi)]
+    d['fit'] = d.Train_years.str.replace('--', '--')
+    return d
+addg('ROT', DER+'/rolling_origin.csv', 'Rolling-origin evaluation: policies fitted on all earlier years and evaluated on the next year ($F=100$~MW; permutations unrestricted).',
+     [('Training','Training'),('fit','Fit years'),('Test_year','Test','y'),('Evaluation','Evaluation'),('joint_q','Joint (MW)','f1'),('perm_q','Perm. (MW)','f1'),('joint_cost','Joint cost','f1'),('dC','$\\Delta C$','f1'),('rng','Range of $\\Delta C$'),('lower_cost_pct','Cheaper (\\%)','i'),('dEm','$\\Delta U$','f1')],
+     prep=prot, star=True, size='scriptsize', note='Costs are in DKK per hour; $\\Delta C$ is the mean cost of the 100 permuted policies minus that of the joint policy, and the range gives the 2.5th and 97.5th percentiles across the 100 permutations. ``Cheaper'' is the share of permuted policies that cost less than the joint policy. $\\Delta U$ is the difference in emergency energy in MWh per 1,000 hours. Joint and Perm. are the reserve purchases. Screened training removes the 28 flagged hours; screened evaluation removes the flagged hours of the test year. Source: author\'s calculations.')
 def x01(d):
     d = d.copy(); d['Method'] = d['Method'].replace(METH)
     d['dq'] = d['Reserve_difference_MW']; d['dU'] = d['Emergency_difference_MWh_per_1000h']/1000
@@ -398,9 +428,13 @@ addg('X01', ST+'Table_70_*.csv', 'Cost components of the matched contrasts and f
 
 meta = {}
 for n in sorted(SPEC, key=str):
+    CUR[0] = n
     tex, nrows = render(n, SPEC[n])
     lab = f'T{n:02d}' if isinstance(n, int) else n
     open(f'{OUT}/{lab}.tex', 'w').write(tex)
     meta[str(n)] = dict(rows=nrows, app=SPEC[n]['app'], caption=SPEC[n]['cap'])
 json.dump(meta, open(OUT + '/tables_meta.json', 'w'), indent=1)
 print(len(SPEC), 'tables written;', sum(1 for m in meta.values() if m['app']), 'flagged appendix by default')
+
+import collections
+print([w for w in WARN if abs(w[1])>1e-9]); print('ROUNDING-TO-ZERO cells by table:', dict(collections.Counter(w[0] for w in WARN)))
